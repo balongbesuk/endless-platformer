@@ -407,7 +407,7 @@
 
           card.innerHTML = `
             <div style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.3);border-radius:4px;flex-shrink:0;">
-              <div style="width:32px;height:32px;image-rendering:pixelated;transform:scale(1.25);transform-origin:center;background:url(assets/player/${skin.id}/Idle.png) 0 0 no-repeat;"></div>
+              <div style="width:32px;height:32px;image-rendering:pixelated;transform:scale(1.25);transform-origin:center;background:url(assets/player/${skin.id}/Idle.png) 0 0/auto 32px no-repeat;"></div>
             </div>
             <div style="flex:1;min-width:0;">
               <div class="name" style="color:${skin.color};">${skin.name}</div>
@@ -1635,10 +1635,11 @@
         const skin = this.storage.getSelectedSkin() || 'scout';
         const img = PLAYER_SPRITES[skin]?.Idle;
         if (img && img.complete && img.naturalWidth) {
-          const totalFrames = (img.naturalWidth >> 5) || 1;
+          const frameSize = img.naturalHeight || 32;
+          const totalFrames = Math.max(1, Math.floor(img.naturalWidth / frameSize));
           const fr = Math.floor(this.globalTime * 8) % totalFrames;
           ctx.imageSmoothingEnabled = false;
-          ctx.drawImage(img, fr * 32, 0, 32, 32, 0, 0, 64, 64);
+          ctx.drawImage(img, fr * frameSize, 0, frameSize, frameSize, 0, 0, 64, 64);
         }
       }
     }

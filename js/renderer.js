@@ -1824,14 +1824,15 @@
         ctx.globalAlpha = 0.88;
 
         if (img && img.complete && img.naturalWidth) {
-          const fr = Math.floor(time * 10) % (img.naturalWidth >> 5);
+          const frameSize = img.naturalHeight || 32;
+          const fr = Math.floor(time * 10) % Math.max(1, Math.floor(img.naturalWidth / frameSize));
           ctx.save();
           if (f < 0) {
             ctx.translate(x + 24, 0);
             ctx.scale(-1, 1);
-            ctx.drawImage(img, fr * 32, 0, 32, 32, -4, y - 8, 32, 32);
+            ctx.drawImage(img, fr * frameSize, 0, frameSize, frameSize, -4, y - 8, 32, 32);
           } else {
-            ctx.drawImage(img, fr * 32, 0, 32, 32, x - 4, y - 8, 32, 32);
+            ctx.drawImage(img, fr * frameSize, 0, frameSize, frameSize, x - 4, y - 8, 32, 32);
           }
           ctx.restore();
         } else {
