@@ -729,7 +729,8 @@
           if (type === 'brick' && PL && PM && PR && PL.complete && PM.complete && PR.complete && PL.naturalWidth) {
             // Tile ujung digambar utuh dari kedua sisi, tengah mengisi sisa
             ctx.save(); ctx.beginPath(); ctx.rect(x, y - 8, w, h + 16); ctx.clip();
-            for (let tx = x + 30; tx < x + w - 30; tx += 30) ctx.drawImage(PM, tx, y - 8, 32, h + 16);
+            for (let tx = x + 30; tx < x + w - 62; tx += 30) ctx.drawImage(PM, tx, y - 8, 32, h + 16);
+            if (w > 64) ctx.drawImage(PM, x + w - 62, y - 8, 32, h + 16);
             ctx.drawImage(PL, x, y - 8, 32, h + 16);
             ctx.drawImage(PR, x + w - 32, y - 8, 32, h + 16);
             ctx.restore();
