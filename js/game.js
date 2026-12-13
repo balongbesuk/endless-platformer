@@ -1489,6 +1489,7 @@
             dist: document.getElementById('hud-dist'),
             season: document.getElementById('hud-season'),
             time: document.getElementById('hud-time'),
+            skills: document.getElementById('hud-skills'),
             pBar: document.getElementById('powerup-bar')
           };
           this._hudCache = {};
@@ -1532,6 +1533,13 @@
           c.season = curSeasonIdx;
           const sBadges = ['🌸 SEMI', '☀️ PANAS', '🍂 GUGUR', '❄️ DINGIN'];
           h.season.textContent = sBadges[curSeasonIdx];
+        }
+
+        const skillKey = (this.player.skills || []).join(',');
+        if (c.skills !== skillKey && h.skills) {
+          c.skills = skillKey;
+          h.skills.innerHTML = SKILLS_CATALOG.map(sk =>
+            `<span class="hud-skill ${skillKey.includes(sk.id) ? 'owned' : 'locked'}" title="${sk.name}${skillKey.includes(sk.id) ? '' : ' (beli di Toko)'}">${sk.icon}</span>`).join('');
         }
 
         const fTime = this.scoring.formatTime();

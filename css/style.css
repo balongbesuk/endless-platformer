@@ -1318,3 +1318,15 @@
       padding-left: 18px;
       margin: 0;
     }
+
+    /* Paket D: panel 9-slice pixel + indikator skill HUD */
+    .card, .skin-card, .stat-box {
+      box-shadow: inset 0 0 0 2px rgba(0,0,0,0.55), inset 0 2px 0 rgba(255,255,255,0.14), inset 0 -3px 0 rgba(0,0,0,0.35), 0 10px 30px rgba(0,0,0,0.6);
+      image-rendering: pixelated;
+    }
+    .btn, .shop-tab, .skin-btn {
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), inset 0 -3px 0 rgba(0,0,0,0.3);
+    }
+    .hud-skill { font-size: 15px; margin-right: 3px; }
+    .hud-skill.locked { filter: grayscale(1); opacity: 0.35; }
+    .hud-skill.owned { filter: drop-shadow(0 0 4px rgba(250,204,21,0.8)); }
