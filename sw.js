@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'offline-adventure-v3.2.0';
+const CACHE_VERSION = 'offline-adventure-v3.3.0';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -66,6 +66,13 @@ const PRECACHE_ASSETS = [
   './assets/items/magnet_pineapple.png',
   './assets/items/life_apple.png',
   './assets/items/mushroom_super.png',
+  './assets/player/petani/Idle.png',
+  './assets/player/petani/Run.png',
+  './assets/player/petani/Jump.png',
+  './assets/player/petani/Fall.png',
+  './assets/player/petani/Hit.png',
+  './assets/player/petani/DoubleJump.png',
+  './assets/player/petani/WallSlide.png',
   './assets/player/scout/Idle.png',
   './assets/player/scout/Run.png',
   './assets/player/scout/Jump.png',

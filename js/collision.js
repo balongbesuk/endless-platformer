@@ -17,6 +17,8 @@
       static moveAndCollide(entity, dt, platforms) {
         entity.onGround = false;
         entity.groundPlatform = null;
+        entity.hitWallLeft = false;
+        entity.hitWallRight = false;
 
         // 1. Integrasi Horizontal
         entity.x += entity.vx * dt;

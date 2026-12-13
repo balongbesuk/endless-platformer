@@ -80,8 +80,8 @@
     };
 
     // Pixel Adventure 1 (CC0): per skin 5 strip horizontal, frame 32x32
-    const PLAYER_SPRITES = Object.fromEntries(['scout', 'ninja', 'knight', 'retro'].map(s => [s,
-      Object.fromEntries(['Idle', 'Run', 'Jump', 'Fall', 'Hit'].map(k => [k, loadImage(`assets/player/${s}/${k}.png`)]))
+    const PLAYER_SPRITES = Object.fromEntries(['scout', 'ninja', 'knight', 'retro', 'petani'].map(s => [s,
+      Object.fromEntries(['Idle', 'Run', 'Jump', 'Fall', 'Hit', 'DoubleJump', 'WallSlide'].map(k => [k, loadImage(`assets/player/${s}/${k}.png`)]))
     ]));
 
     // Kenney Pixel Platformer (CC0): tiles.png = tilemap 18px (20 kolom), bg.png = latar, chars.png = karakter/musuh 24px (9 kolom)
@@ -114,7 +114,8 @@
       { id: 'scout', name: 'Ninja Frog', price: 0, desc: 'Katak ninja lincah (Bawaan)', color: '#38bdf8' },
       { id: 'ninja', name: 'Mask Dude', price: 50, desc: 'Pria bertopeng bulu warna-warni', color: '#06b6d4' },
       { id: 'knight', name: 'Pink Man', price: 100, desc: 'Si mungil putih-merah muda yang imut', color: '#facc15' },
-      { id: 'retro', name: 'Virtual Guy', price: 150, desc: 'Sosok biru bergaya digital klasik', color: '#8bac0f' }
+      { id: 'retro', name: 'Virtual Guy', price: 150, desc: 'Sosok biru bergaya digital klasik', color: '#8bac0f' },
+      { id: 'petani', name: 'Petani Caping', price: 200, desc: 'Petani desa bertopi caping, siap panen koin', color: '#22a05a' }
     ]);
 
     const EMOTES_CATALOG = Object.freeze([

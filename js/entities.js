@@ -267,6 +267,9 @@
         this.wasOnGround = false;
         this.coyoteTimer = 0;
         this.jumpBufferTimer = 0;
+        this.jumpsLeft = 1; // Paket B: double jump
+        this.doubleJumpTimer = 0;
+        this.wallSlideDir = 0;
         this.invulnTimer = 0;
         this.shieldTimer = 0;
         this.magnetTimer = 0;
@@ -323,7 +326,11 @@
           }
         }
 
-        // Eksekusi Lompatan
+        // Paket B: reset double jump saat berpijak
+        if (this.onGround) this.jumpsLeft = 1;
+        if (this.doubleJumpTimer > 0) this.doubleJumpTimer = Math.max(0, this.doubleJumpTimer - dt);
+
+        // Eksekusi Lompatan (+ wall jump + double jump)
         if (this.jumpBufferTimer > 0 && this.coyoteTimer > 0) {
           this.vy = P.JUMP_VELOCITY;
           this.onGround = false;
@@ -331,6 +338,23 @@
           this.jumpBufferTimer = 0;
           audio.jump();
           particles.spawn(this.x + this.w / 2, this.y + this.h, 4, '#e2e8f0', 70, true);
+        } else if (this.jumpBufferTimer > 0 && this.wallSlideDir !== 0) {
+          // Wall jump: pantul menjauhi dinding
+          this.vy = P.JUMP_VELOCITY * 0.96;
+          this.vx = -this.wallSlideDir * 260;
+          this.facing = -this.wallSlideDir;
+          this.jumpBufferTimer = 0;
+          this.wallSlideDir = 0;
+          audio.jump();
+          particles.spawn(this.x + this.w / 2, this.y + this.h / 2, 5, '#e2e8f0', 70, true);
+        } else if (this.jumpBufferTimer > 0 && !this.onGround && this.jumpsLeft > 0) {
+          // Double jump: salto di udara
+          this.jumpsLeft--;
+          this.vy = P.JUMP_VELOCITY * 0.9;
+          this.jumpBufferTimer = 0;
+          this.doubleJumpTimer = 0.38;
+          audio.jump();
+          particles.spawn(this.x + this.w / 2, this.y + this.h, 8, '#bae6fd', 90, true);
         }
 
         // Variable Jump Height (lepas tombol = potong kecepatan naik)
@@ -340,6 +364,18 @@
 
         // Gravitasi
         this.vy = Math.min(P.MAX_FALL_SPEED, this.vy + P.GRAVITY * dt);
+
+        // Paket B: wall slide — meluncur pelan di dinding saat menekan arah dinding
+        this.wallSlideDir = 0;
+        if (!this.onGround && this.vy > 0) {
+          if (this.hitWallRight && input.right) this.wallSlideDir = 1;
+          else if (this.hitWallLeft && input.left) this.wallSlideDir = -1;
+          if (this.wallSlideDir !== 0) {
+            this.vy = Math.min(this.vy, 90);
+            this.facing = this.wallSlideDir;
+            if (Math.random() < 0.3) particles.spawn(this.x + (this.wallSlideDir > 0 ? this.w : 0), this.y + this.h / 2, 1, '#cbd5e1', 30, true);
+          }
+        }
 
         this.wasOnGround = this.onGround;
         CollisionSystem.moveAndCollide(this, dt, platforms);
@@ -375,6 +411,10 @@
         this.animTimer += dt * (Math.abs(this.vx) > 220 ? 14 : 9);
         if (this.invulnTimer > P.INVULNERABLE_TIME - 0.25) {
           this.state = 'hurt';
+        } else if (this.doubleJumpTimer > 0) {
+          this.state = 'doublejump';
+        } else if (this.wallSlideDir !== 0) {
+          this.state = 'wallslide';
         } else if (!this.onGround) {
           this.state = this.vy < 0 ? 'jump' : 'fall';
         } else if (Math.abs(this.vx) > 230) {

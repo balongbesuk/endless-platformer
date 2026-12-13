@@ -1582,8 +1582,9 @@
 
         // Sprite Pixel Adventure per skin (Mini Hero 32x32 px vs Super Hero 48x48 px)
         {
-          const key = { hurt: 'Hit', jump: 'Jump', fall: 'Fall', run: 'Run', walk: 'Run' }[player.state] || 'Idle';
-          const img = PLAYER_SPRITES[skin][key];
+          const key = { hurt: 'Hit', jump: 'Jump', fall: 'Fall', run: 'Run', walk: 'Run', doublejump: 'DoubleJump', wallslide: 'WallSlide' }[player.state] || 'Idle';
+          let img = PLAYER_SPRITES[skin][key];
+          if (!img || !img.complete || !img.naturalWidth) img = PLAYER_SPRITES[skin][key === 'DoubleJump' ? 'Jump' : 'Fall'];
           if (img.complete && img.naturalWidth) {
             let isRenderBig = !!player.isBig;
             if (player.growTimer > 0) {
