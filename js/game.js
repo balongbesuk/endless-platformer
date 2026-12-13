@@ -398,6 +398,10 @@
           tabEmotes.classList.remove('active');
           skinsContainer.classList.remove('hidden');
           emotesContainer.classList.add('hidden');
+          document.getElementById('skills-container')?.classList.add('hidden');
+          document.getElementById('ach-container')?.classList.add('hidden');
+          document.getElementById('tab-shop-skills')?.classList.remove('active');
+          document.getElementById('tab-shop-ach')?.classList.remove('active');
         }
         this._renderSkinsUI();
         document.getElementById('screen-skins').classList.remove('hidden');
