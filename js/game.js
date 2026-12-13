@@ -1533,6 +1533,7 @@
           c.season = curSeasonIdx;
           const sBadges = ['🌸 SEMI', '☀️ PANAS', '🍂 GUGUR', '❄️ DINGIN'];
           h.season.textContent = sBadges[curSeasonIdx];
+          this.audio.season = curSeasonIdx; // Paket E: BGM ikut musim
         }
 
         const skillKey = (this.player.skills || []).join(',');

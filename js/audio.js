@@ -47,12 +47,16 @@
       _playNextBGMNote() {
         if (!this.bgmRunning) return;
         if (!this.muted && this.ctx && this.ctx.state === 'running') {
-          // Melodi 8-bit retro santai & riang (Pentatonik nada C/G)
-          const notes = [
-            261.63, 329.63, 392.00, 523.25, 392.00, 440.00, 392.00, 329.63,
-            293.66, 349.23, 392.00, 440.00, 392.00, 349.23, 293.66, 261.63
+          // Paket E: melodi per musim (tangga nada, tempo, gelombang berbeda)
+          const SEASON_BGM = [
+            { wave: 'triangle', tempo: 220, notes: [261.63,329.63,392.00,523.25,392.00,440.00,392.00,329.63,293.66,349.23,392.00,440.00,392.00,349.23,293.66,261.63], bass: [130.81,130.81,164.81,164.81,174.61,174.61,196.00,196.00] }, // semi C mayor
+            { wave: 'square',   tempo: 185, notes: [293.66,369.99,440.00,587.33,440.00,493.88,440.00,369.99,329.63,392.00,440.00,493.88,440.00,392.00,329.63,293.66], bass: [146.83,146.83,185.00,185.00,196.00,196.00,220.00,220.00] }, // panas D mayor cepat
+            { wave: 'triangle', tempo: 250, notes: [220.00,261.63,329.63,440.00,329.63,392.00,329.63,261.63,246.94,293.66,329.63,392.00,329.63,293.66,246.94,220.00], bass: [110.00,110.00,130.81,130.81,146.83,146.83,164.81,164.81] }, // gugur A minor
+            { wave: 'sine',     tempo: 300, notes: [196.00,246.94,293.66,392.00,293.66,329.63,293.66,246.94,220.00,261.63,293.66,329.63,293.66,261.63,220.00,196.00], bass: [98.00,98.00,123.47,123.47,130.81,130.81,146.83,146.83] }  // dingin G lambat
           ];
-          const bass = [130.81, 130.81, 164.81, 164.81, 174.61, 174.61, 196.00, 196.00];
+          const bgm = SEASON_BGM[this.season || 0];
+          const notes = bgm.notes;
+          const bass = bgm.bass;
 
           const idx = (this.bgmStep || 0) % notes.length;
           const bIdx = Math.floor(idx / 2) % bass.length;
@@ -63,7 +67,7 @@
             // Lead melodi triangle halus
             const osc = this.ctx.createOscillator();
             const gain = this.ctx.createGain();
-            osc.type = 'triangle';
+            osc.type = bgm.wave;
             osc.frequency.setValueAtTime(notes[idx], now);
             gain.gain.setValueAtTime(0.018, now);
             gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.19);
@@ -87,7 +91,8 @@
             }
           } catch {}
         }
-        this.bgmTimer = setTimeout(() => this._playNextBGMNote(), 220);
+        const tempo = [220,185,250,300][this.season || 0];
+        this.bgmTimer = setTimeout(() => this._playNextBGMNote(), tempo);
       }
 
       playTone(freqStart, freqEnd, duration, type = 'square', gainVal = 0.12) {
