@@ -195,6 +195,9 @@
           floatingTexts.render(ctx, camera);
         }
 
+        // Paket C: pencahayaan dinamis per musim (ambient tint + cahaya pemain + vignette)
+        this._drawLighting(ctx, player, camX, camY, W, H, seasonIndex, nextSeasonIndex, fadeBlend, time);
+
         // 9. Render Boss HP Bar & Milestone Alert Banner
         if (boss && !boss.defeated) {
           this._drawBossHP(ctx, boss);
@@ -202,6 +205,47 @@
         if (bossAlertTimer > 0) {
           this._drawBossAlert(ctx, bossAlertTimer, time);
         }
+      }
+
+      _drawLighting(ctx, player, camX, camY, W, H, seasonIndex, nextSeasonIndex, fadeBlend, time) {
+        // [tint RGB, alpha ambient, warna cahaya pemain, radius cahaya]
+        const themes = [
+          ['255,182,213', 0.05, '255,240,200', 190], // semi: pink lembut
+          ['255,214,120', 0.04, '255,236,170', 230], // panas: emas terang
+          ['255,140,60',  0.10, '255,200,130', 200], // gugur: senja oranye
+          ['90,130,200',  0.16, '255,220,160', 170]  // dingin: biru redup, cahaya obor menonjol
+        ];
+        const lerp = (a, b, t) => a + (b - a) * t;
+        const cur = themes[seasonIndex], nxt = themes[nextSeasonIndex];
+        const parse = c => c.split(',').map(Number);
+        const mix = (c1, c2, t) => parse(c1).map((v, i) => Math.round(lerp(v, parse(c2)[i], t))).join(',');
+        const tint = mix(cur[0], nxt[0], fadeBlend);
+        const ambient = lerp(cur[1], nxt[1], fadeBlend);
+        const glow = mix(cur[2], nxt[2], fadeBlend);
+        const radius = lerp(cur[3], nxt[3], fadeBlend) * (1 + Math.sin(time * 7) * 0.03); // kedip halus
+
+        ctx.save();
+        // Ambient tint musim
+        ctx.globalCompositeOperation = 'overlay';
+        ctx.fillStyle = `rgba(${tint},${ambient})`;
+        ctx.fillRect(0, 0, W, H);
+        // Cahaya di sekitar pemain (screen blend, tidak menggelapkan)
+        const px = player.x - camX + player.w / 2, py = player.y - camY + player.h / 2;
+        ctx.globalCompositeOperation = 'screen';
+        const g = ctx.createRadialGradient(px, py, 10, px, py, radius);
+        g.addColorStop(0, `rgba(${glow},0.28)`);
+        g.addColorStop(0.55, `rgba(${glow},0.10)`);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+        // Vignette lembut tepi layar
+        ctx.globalCompositeOperation = 'multiply';
+        const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.55, W / 2, H / 2, H * 1.05);
+        v.addColorStop(0, 'rgba(255,255,255,1)');
+        v.addColorStop(1, 'rgba(190,190,205,1)');
+        ctx.fillStyle = v;
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
       }
 
       _drawTwinklingStars(ctx, offset, time) {
