@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'offline-adventure-v3.1.0';
+const CACHE_VERSION = 'offline-adventure-v3.2.0';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -22,6 +22,18 @@ const PRECACHE_ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './assets/kenney/tiles.png',
+  './assets/world/autotile_spring.png',
+  './assets/world/parallax_spring_far.png',
+  './assets/world/parallax_spring_mid.png',
+  './assets/world/autotile_summer.png',
+  './assets/world/parallax_summer_far.png',
+  './assets/world/parallax_summer_mid.png',
+  './assets/world/autotile_autumn.png',
+  './assets/world/parallax_autumn_far.png',
+  './assets/world/parallax_autumn_mid.png',
+  './assets/world/autotile_winter.png',
+  './assets/world/parallax_winter_far.png',
+  './assets/world/parallax_winter_mid.png',
   './assets/kenney/bg.png',
   './assets/kenney/chars.png',
   './assets/scenery/tree_spring_large.png',

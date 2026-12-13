@@ -94,6 +94,9 @@
           this._drawParallaxHills(ctx, camX * 0.45, 340 + shakeY * 0.5, hillColor);
         }
 
+        // Paket A: parallax berlapis seamless (far 0.15x, mid 0.35x) di atas latar dasar
+        this._drawParallaxLayers(ctx, camX, W, H, seasonIndex, nextSeasonIndex, fadeBlend);
+
         // Efek Cuaca Dinamis 4 Musim (Sakura Petals, Sunbeams/Fireflies, Maple Leaves, Snowfall)
         this._drawWeather(ctx, camX, time, seasonIndex);
 
@@ -139,7 +142,7 @@
               isRightCliff = p._rightCliff;
             }
             const platSeason = (startSeason + Math.floor(Math.max(0, p.x / CONFIG.WORLD.PIXELS_PER_METER) / 500)) % 4;
-            this._drawPlatform(ctx, Math.floor(p.x - camX), Math.floor(p.y - camY), p.w, p.h, p.type, isLeftCliff, isRightCliff, platSeason);
+            this._drawPlatform(ctx, Math.floor(p.x - camX), Math.floor(p.y - camY), p.w, p.h, p.type, isLeftCliff, isRightCliff, platSeason, p.x);
           }
 
           // Koin
@@ -645,7 +648,25 @@
         }
       }
 
-      _drawPlatform(ctx, x, y, w, h, type, isLeftCliff = false, isRightCliff = false, season = 0) {
+      _drawPlatform(ctx, x, y, w, h, type, isLeftCliff = false, isRightCliff = false, season = 0, worldX = 0) {
+        // Paket A: ground autotile 32px per musim (fallback Kenney bila aset belum termuat)
+        const WA = (typeof WORLD_ASSETS !== 'undefined') ? WORLD_ASSETS[season] : null;
+        if (type === 'ground' && WA && WA.autotile.complete && WA.autotile.naturalWidth) {
+          const S = WA.autotile, TS = 32;
+          ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+          for (let ty = 0; ty < h; ty += TS) {
+            for (let tx = 0; tx < w; tx += TS) {
+              const col = Math.floor((worldX + tx) / TS), row = Math.floor(ty / TS);
+              const hash = ((col * 2654435761) ^ (row * 40503)) >>> 0;
+              let t;
+              if (row === 0) t = (tx === 0 && isLeftCliff) ? 0 : (tx + TS >= w && isRightCliff) ? 2 : (hash % 5 === 3 ? 7 : 1);
+              else t = (tx === 0 && isLeftCliff) ? 3 : (tx + TS >= w && isRightCliff) ? 5 : (hash % 4 === 2 ? 6 : 4);
+              ctx.drawImage(S, t * TS, 0, TS, TS, x + tx, y + ty, TS, TS);
+            }
+          }
+          ctx.restore();
+          return;
+        }
 
         const T = KENNEY.tiles;
         if (T.complete && T.naturalWidth) {
@@ -1235,6 +1256,27 @@
           ctx.fillStyle = '#bae6fd';
           ctx.fillRect(x + 6, y - 2, 10, 4);
         }
+      }
+
+      _drawParallaxLayers(ctx, camX, W, H, seasonIndex, nextSeasonIndex, fadeBlend) {
+        if (typeof WORLD_ASSETS === 'undefined') return;
+        const layer = (img, factor, baseY, alpha) => {
+          if (!img || !img.complete || !img.naturalWidth) return;
+          const iw = img.naturalWidth, ih = img.naturalHeight;
+          const shift = ((camX * factor) % iw + iw) % iw;
+          ctx.save(); ctx.globalAlpha = alpha;
+          for (let bx = -Math.floor(shift); bx < W; bx += iw) ctx.drawImage(img, bx, baseY - ih);
+          ctx.restore();
+        };
+        const groundY = CONFIG.WORLD.GROUND_Y + 14;
+        const drawSeason = (s, a) => {
+          layer(WORLD_ASSETS[s].far, 0.15, groundY, a * 0.85);
+          layer(WORLD_ASSETS[s].mid, 0.35, groundY, a * 0.95);
+        };
+        if (fadeBlend > 0 && nextSeasonIndex !== seasonIndex) {
+          drawSeason(seasonIndex, 1 - fadeBlend);
+          drawSeason(nextSeasonIndex, fadeBlend);
+        } else drawSeason(seasonIndex, 1);
       }
 
       _drawKenneyBackground(ctx, themeIdx, camX, W, H) {

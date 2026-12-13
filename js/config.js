@@ -93,6 +93,13 @@
       small: loadImage(`assets/scenery/tree_${k}_small.png`)
     }));
 
+    // Paket A: autotile 4 musim + parallax berlapis seamless (assets/world/, tile 32px)
+    const WORLD_ASSETS = ['spring', 'summer', 'autumn', 'winter'].map(k => ({
+      autotile: loadImage(`assets/world/autotile_${k}.png`),
+      far: loadImage(`assets/world/parallax_${k}_far.png`),
+      mid: loadImage(`assets/world/parallax_${k}_mid.png`)
+    }));
+
     const BUSH_ASSETS = ['spring', 'summer', 'autumn', 'winter'].map(k => loadImage(`assets/scenery/bush_${k}.png`));
 
     // Pixel Adventure 1 (CC0): effects
@@ -134,6 +141,7 @@ window.PLAYER_SPRITES = PLAYER_SPRITES;
 window.KENNEY = KENNEY;
 window.TREE_ASSETS = TREE_ASSETS;
 window.BUSH_ASSETS = BUSH_ASSETS;
+window.WORLD_ASSETS = WORLD_ASSETS;
 window.EFFECTS = EFFECTS;
 window.ITEMS = ITEMS;
 window.SKINS_CATALOG = SKINS_CATALOG;
