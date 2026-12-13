@@ -64,6 +64,7 @@
         UNLOCKED_EMOTES: 'oa_unlocked_emotes_v1',
         UNLOCKED_SKILLS: 'oa_unlocked_skills_v1',
         ACHIEVEMENTS: 'oa_achievements_v1',
+        DAILY: 'oa_daily_v1',
         LEADERBOARD: 'oa_arcade_leaderboard_v1',
         GLOBAL_LEADERBOARD: 'oa_global_leaderboard_v1',
         PLAYER_NAME: 'oa_player_name_v1'

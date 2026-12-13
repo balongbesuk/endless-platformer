@@ -527,11 +527,53 @@
         });
       }
 
+      _dailyAdd(field, amount) {
+        const d = this.storage.getDaily();
+        d[field] = (d[field] || 0) + amount;
+        this.storage.saveDaily(d);
+        this._checkDailyMissions(d);
+      }
+
+      _dailyMissions() {
+        return [
+          { id: 'dist', icon: '🏃', name: 'Lari 800m hari ini', target: 800, reward: 50 },
+          { id: 'stomps', icon: '👟', name: 'Injak 15 musuh hari ini', target: 15, reward: 40 },
+          { id: 'coins', icon: '💰', name: 'Kumpulkan 60 koin hari ini', target: 60, reward: 40 }
+        ];
+      }
+
+      _checkDailyMissions(d) {
+        d = d || this.storage.getDaily();
+        const dist = Math.max(d.dist || 0, this.scoring.maxDistanceMeters);
+        if (dist !== d.dist) { d.dist = dist; this.storage.saveDaily(d); }
+        for (const m of this._dailyMissions()) {
+          const val = m.id === 'dist' ? dist : (d[m.id] || 0);
+          if (val >= m.target && !d.claimed.includes(m.id)) {
+            d.claimed.push(m.id);
+            this.storage.saveDaily(d);
+            this.storage.addTotalCoins(m.reward);
+            this.addFloatingText(this.player.x + 40, this.player.y - 70,
+              `📅 MISI HARIAN SELESAI: ${m.name}! +${m.reward} KOIN`, '#38bdf8', 'milestone');
+            this.audio.chest();
+          }
+        }
+      }
+
       _renderAchievementsUI() {
         const c = document.getElementById('ach-container');
         if (!c) return;
         const owned = this.storage.getAchievements();
-        c.innerHTML = ACHIEVEMENTS.map(a => {
+        const d = this.storage.getDaily();
+        const dailyHtml = this._dailyMissions().map(m => {
+          const val = Math.min(m.target, m.id === 'dist' ? (d.dist || 0) : (d[m.id] || 0));
+          const got = d.claimed.includes(m.id);
+          return `<div class="skin-card ${got ? 'selected' : ''}">
+            <div style="font-size:26px;">${m.icon}</div>
+            <div style="flex:1;"><div class="name">📅 ${m.name}</div><div class="desc">Progres ${val}/${m.target}</div></div>
+            <div style="font-weight:bold;color:${got ? '#4ade80' : '#facc15'};">${got ? '✓' : '+' + m.reward + ' 💰'}</div>
+          </div>`;
+        }).join('');
+        c.innerHTML = dailyHtml + ACHIEVEMENTS.map(a => {
           const got = owned.includes(a.id);
           return `<div class="skin-card ${got ? 'selected' : ''}" style="${got ? '' : 'opacity:0.55;filter:grayscale(0.7);'}">
             <div style="font-size:26px;">${a.icon}</div>
@@ -1258,6 +1300,7 @@
               const coinText = c.special 
                 ? '+50★ SUPER!' 
                 : (this.comboCount > 1 ? `+${10 + comboBonus} (COMBO x${this.comboCount})` : '+10');
+              this._dailyAdd('coins', 1);
               const coinColor = c.special ? '#f472b6' : (this.comboCount > 1 ? '#38bdf8' : '#facc15');
 
               this.addFloatingText(c.x + 8, c.y - 6, coinText, coinColor, 'coin');
@@ -1442,8 +1485,12 @@
                 if (en.hp <= 0) {
                   en.defeated = true;
                   this.scoring.defeatEnemy();
-                  const pts = en.type === 'tank' ? '+250 TANK HANCUR!' : '+100 STOMP!';
+                  this.stompCombo = (this.stompCombo || 0) + 1;
+                  const mult = Math.min(8, this.stompCombo);
+                  if (mult > 1) this.scoring.score += 100 * (mult - 1);
+                  const pts = en.type === 'tank' ? '+250 TANK HANCUR!' : (mult > 1 ? `+${100 * mult} COMBO INJAK x${mult}!` : '+100 STOMP!');
                   if (en.type === 'tank') this.scoring.score += 150;
+                  this._dailyAdd('stomps', 1);
                   this.addFloatingText(en.x + 12, en.y - 12, pts, '#fb923c');
                   this.particles.spawn(en.x + 12, en.y + 12, en.type === 'tank' ? 24 : 12, '#ff9f1c', 160);
                 } else {
@@ -1484,6 +1531,7 @@
           this.camera.shake(0.22, 5);
           this.addFloatingText(this.player.x, this.player.y - 45, seasonNames[seasonIdx], seasonColors[seasonIdx], 'milestone');
         });
+        if (this.player.onGround) this.stompCombo = 0;
         this.camera.update(dt, this.player);
         this.particles.update(dt);
       }
@@ -1596,8 +1644,8 @@
             `<span class="hud-skill ${skillKey.includes(sk.id) ? 'owned' : 'locked'}" title="${sk.name}${skillKey.includes(sk.id) ? '' : ' (beli di Toko)'}"><img src="${sk.icon}" alt="${sk.name}" style="width:18px;height:18px;vertical-align:-3px;image-rendering:pixelated;"></span>`).join('');
         }
 
-        // Paket F: pencapaian + bonus gerbang musim tiap 500m
         this._checkAchievements();
+        this._checkDailyMissions();
 
         const fTime = this.scoring.formatTime();
         if (c.time !== fTime) {
@@ -1645,7 +1693,9 @@
           if (gate > 0) {
             this.storage.addTotalCoins(25);
             this.addFloatingText(this.player.x + 40, this.player.y - 84,
-              `🚪 GERBANG MUSIM ${gate * 500}m! +25 KOIN`, '#4ade80', 'milestone');
+              `🚪 GERBANG MUSIM ${gate * 500}m! +25 KOIN 🚩CHECKPOINT`, '#4ade80', 'milestone');
+            this.player.safeCheckpoint.x = this.player.x;
+            this.player.safeCheckpoint.y = this.player.y;
           }
         }
       }

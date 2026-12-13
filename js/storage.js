@@ -190,6 +190,22 @@
         return true;
       }
 
+      getDaily() {
+        const today = new Date().toISOString().slice(0, 10);
+        try {
+          const raw = localStorage.getItem(CONFIG.STORAGE_KEYS.DAILY) || this.memoryFallback[CONFIG.STORAGE_KEYS.DAILY];
+          const d = JSON.parse(raw);
+          if (d && d.date === today) return d;
+        } catch {}
+        return { date: today, dist: 0, stomps: 0, coins: 0, claimed: [] };
+      }
+
+      saveDaily(d) {
+        const serialized = JSON.stringify(d);
+        this.memoryFallback[CONFIG.STORAGE_KEYS.DAILY] = serialized;
+        try { localStorage.setItem(CONFIG.STORAGE_KEYS.DAILY, serialized); } catch {}
+      }
+
       getPlayerName() {
         try {
           let name = localStorage.getItem(CONFIG.STORAGE_KEYS.PLAYER_NAME) || this.memoryFallback[CONFIG.STORAGE_KEYS.PLAYER_NAME];
