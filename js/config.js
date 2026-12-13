@@ -103,7 +103,7 @@
     }));
 
     // Musuh chibi (sprite sheet buatan Ilham via ChatGPT, 13 Des 2026)
-    const ENEMY_SPRITES = Object.fromEntries(['walker','jumper','flyer','bee','tank'].map(k => [k, loadImage(`assets/enemies/${k}.png`)]));
+    const ENEMY_SPRITES = Object.fromEntries(['walker','jumper','flyer','bee','tank','boss'].map(k => [k, loadImage(`assets/enemies/${k}.png`)]));
 
     const BUSH_ASSETS = ['spring', 'summer', 'autumn', 'winter'].map(k => loadImage(`assets/scenery/bush_${k}.png`));
 

@@ -1585,23 +1585,12 @@
           ctx.filter = (Math.floor(time * 16) & 1) ? 'drop-shadow(0 0 10px #ef4444) hue-rotate(320deg)' : 'drop-shadow(0 0 6px #f97316)';
         }
 
-        const TANK = (typeof ENEMY_SPRITES !== 'undefined') ? ENEMY_SPRITES.flyer : null;
+        const TANK = (typeof ENEMY_SPRITES !== 'undefined') ? ENEMY_SPRITES.boss : null;
         if (TANK && TANK.complete && TANK.naturalWidth) {
           // Bos = kelelawar chibi raksasa bermahkota (Titan Drone terbang)
           const fr = Math.floor(time * 6) & 1;
           const bs = 96;
-          ctx.drawImage(TANK, fr * 32, 0, 32, 32, drawX + boss.w / 2 - bs / 2, drawY + boss.h - bs, bs, bs);
-          ctx.filter = 'none';
-          const cx = drawX + boss.w / 2, topY = drawY + boss.h - bs + 18;
-          ctx.fillStyle = '#211f30'; ctx.fillRect(cx - 22, topY - 14, 44, 16);
-          ctx.fillStyle = '#facc15'; ctx.fillRect(cx - 20, topY - 12, 40, 12);
-          ctx.fillStyle = '#facc15';
-          for (const sx of [-20, -4, 12]) ctx.fillRect(cx + sx, topY - 22, 8, 10);
-          ctx.fillStyle = '#ef4444'; ctx.fillRect(cx - 3, topY - 9, 6, 6);
-          const rot = Math.sin(time * 40) * 26;
-          ctx.fillStyle = 'rgba(226,232,240,0.85)';
-          ctx.fillRect(cx - rot, topY - 30, rot * 2, 3);
-          ctx.fillStyle = '#475569'; ctx.fillRect(cx - 2, topY - 28, 4, 8);
+          ctx.drawImage(TANK, fr * 96, 0, 96, 96, drawX + boss.w / 2 - bs / 2, drawY + boss.h - bs, bs, bs);
         } else if (KENNEY.chars.complete && KENNEY.chars.naturalWidth) {
           ctx.drawImage(KENNEY.chars, 3 * 24, 24, 24, 24, drawX, drawY - 6, 48, 48);
         } else {
