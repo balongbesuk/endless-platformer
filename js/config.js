@@ -65,6 +65,7 @@
         UNLOCKED_SKILLS: 'oa_unlocked_skills_v1',
         ACHIEVEMENTS: 'oa_achievements_v1',
         DAILY: 'oa_daily_v1',
+        UPGRADES: 'oa_upgrades_v1',
         LEADERBOARD: 'oa_arcade_leaderboard_v1',
         GLOBAL_LEADERBOARD: 'oa_global_leaderboard_v1',
         PLAYER_NAME: 'oa_player_name_v1'
@@ -113,7 +114,7 @@
 
     // Pixel Adventure 1 (CC0): items & powerups
     const ITEMS = Object.fromEntries([
-      'box_idle', 'box_break', 'shield_melon', 'magnet_pineapple', 'life_apple', 'mushroom_super', 'coin', 'gem_red', 'gem_blue', 'key', 'crate', 'platform_left', 'platform_mid', 'platform_right'
+      'box_idle', 'box_break', 'shield_melon', 'magnet_pineapple', 'life_apple', 'mushroom_super', 'coin', 'gem_red', 'gem_blue', 'key', 'crate', 'platform_left', 'platform_mid', 'platform_right', 'skill_pet'
     ].map(k => [k, loadImage(`assets/items/${k}.png`)]));
 
     const SKINS_CATALOG = Object.freeze([
@@ -135,6 +136,7 @@
 
     const SKILLS_CATALOG = Object.freeze([
       { id: 'double_jump', icon: 'assets/items/skill_double.png', name: 'Double Jump', price: 300, desc: 'Tekan lompat lagi di udara untuk salto kedua. Menyelamatkan dari jurang!', color: '#38bdf8' },
+      { id: 'pet_bird', icon: 'assets/items/skill_pet.png', name: 'Burung Pendamping', price: 400, desc: 'Burung kecil mengikuti dan menarik koin terdekat.', color: '#60c8fa' },
       { id: 'wall_climb', icon: 'assets/items/skill_wall.png', name: 'Wall Climb', price: 250, desc: 'Nempel & meluncur di dinding tebing, lompat memantul untuk memanjat.', color: '#4ade80' }
     ]);
 

@@ -180,6 +180,16 @@
         // 6. Render Karakter Utama
         this._drawPlayer(ctx, Math.floor(player.x - camX), Math.floor(player.y - camY), player, time);
 
+        // Burung pendamping
+        if ((player.skills || []).includes('pet_bird')) {
+          const bob = Math.sin(time * 6) * 4;
+          const px = Math.floor(player.x - camX) - 26, py = Math.floor(player.y - camY) - 18 + bob;
+          ctx.save();
+          if (player.facing < 0) { ctx.translate(px + 24, 0); ctx.scale(-1, 1); ctx.drawImage(ITEMS.skill_pet || ITEMS.key, 0, py, 24, 24); }
+          else ctx.drawImage(ITEMS.skill_pet || ITEMS.key, px, py, 24, 24);
+          ctx.restore();
+        }
+
         // 6b. Render Bayangan Pemain Online Lain (Agar.io Style)
         if (peers && peers.size > 0) {
           for (const peer of peers.values()) {

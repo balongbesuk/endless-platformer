@@ -338,6 +338,12 @@
           }
         };
 
+        const btnWeekly = document.getElementById('btn-weekly');
+        const syncWeekly = () => { if (btnWeekly) btnWeekly.textContent = '📅 TANTANGAN MINGGUAN: ' + (localStorage.getItem('oa_weekly') === '1' ? 'AKTIF (dunia sama untuk semua)' : 'NONAKTIF'); };
+        if (btnWeekly) btnWeekly.addEventListener('click', () => {
+          localStorage.setItem('oa_weekly', localStorage.getItem('oa_weekly') === '1' ? '0' : '1'); syncWeekly();
+        });
+        syncWeekly();
         this._syncMuteIcon();
         this._updateStartMenuHero();
         document.getElementById('start-high').textContent = this.scoring.highScore;
@@ -583,6 +589,24 @@
         }).join('');
       }
 
+      _renderUpgradesHtml() {
+        const upg = this.storage.getUpgrades();
+        const defs = [
+          { id: 'magnet', icon: '🧲', name: 'Magnet Koin', desc: 'Radius magnet +35/level', price: 150 },
+          { id: 'jump', icon: '👟', name: 'Sepatu Lompat', desc: 'Lompatan +4%/level', price: 200 },
+          { id: 'shield', icon: '🛡️', name: 'Perisai Awal', desc: 'Mulai dengan perisai 6 dtk/level', price: 300 }
+        ];
+        return defs.map(u => {
+          const lvl = upg[u.id] || 0;
+          const maxed = lvl >= 3;
+          return `<div class="skin-card">
+            <div style="font-size:26px;">${u.icon}</div>
+            <div style="flex:1;"><div class="name">${u.name} ${'★'.repeat(lvl)}${'☆'.repeat(3 - lvl)}</div><div class="desc">${u.desc}</div></div>
+            <button class="skin-btn ${maxed ? 'btn-active' : 'btn-buy'}" data-upgrade="${u.id}" ${maxed ? 'disabled' : ''}>${maxed ? 'MAX' : (u.price * (lvl + 1)) + ' 💰'}</button>
+          </div>`;
+        }).join('');
+      }
+
       _renderSkillsUI() {
         const totalCoins = this.storage.getTotalCoins();
         const totalCoinsEl = document.getElementById('skins-total-coins');
@@ -608,6 +632,19 @@
             </div>`;
           container.appendChild(card);
         }
+        container.insertAdjacentHTML('beforeend', this._renderUpgradesHtml());
+        container.querySelectorAll('[data-upgrade]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const id = e.currentTarget.getAttribute('data-upgrade');
+            const prices = { magnet: 150, jump: 200, shield: 300 };
+            const lvl = this.storage.getUpgrades()[id] || 0;
+            if (lvl < 3 && this.storage.spendTotalCoins(prices[id] * (lvl + 1))) {
+              this.storage.setUpgrade(id, lvl + 1);
+              this.audio.coin(true);
+              this._renderSkillsUI();
+            } else this.audio.damage();
+          });
+        });
         container.querySelectorAll('.btn-buy-skill').forEach(btn => {
           btn.addEventListener('click', (e) => {
             const skillId = e.currentTarget.getAttribute('data-skill');
@@ -700,6 +737,12 @@
       _toggleMuteUI() {
         this.audio.init();
         this.audio.toggleMute();
+        const btnWeekly = document.getElementById('btn-weekly');
+        const syncWeekly = () => { if (btnWeekly) btnWeekly.textContent = '📅 TANTANGAN MINGGUAN: ' + (localStorage.getItem('oa_weekly') === '1' ? 'AKTIF (dunia sama untuk semua)' : 'NONAKTIF'); };
+        if (btnWeekly) btnWeekly.addEventListener('click', () => {
+          localStorage.setItem('oa_weekly', localStorage.getItem('oa_weekly') === '1' ? '0' : '1'); syncWeekly();
+        });
+        syncWeekly();
         this._syncMuteIcon();
       }
 
@@ -722,13 +765,22 @@
           if (!this.mp.connected) this.mp.connect();
           else this.mp.broadcastState();
         }
-        const seed = Math.floor(Date.now() % 1000000);
+        let seed = Math.floor(Date.now() % 1000000);
+        if (localStorage.getItem('oa_weekly') === '1') {
+          const now = new Date(); const jan1 = new Date(now.getFullYear(), 0, 1);
+          const week = Math.ceil(((now - jan1) / 86400000 + jan1.getDay() + 1) / 7);
+          seed = now.getFullYear() * 100 + week;
+        }
         this.world.reset(seed);
         this.scoring.reset();
         this.particles.clear();
         this.player.reset(120, CONFIG.WORLD.GROUND_Y - 40);
         this.player.skin = this.storage.getSelectedSkin();
         this.player.skills = this.storage.getUnlockedSkills();
+        const upg = this.storage.getUpgrades();
+        CONFIG.PHYSICS.JUMP_VELOCITY = -520 * (1 + 0.04 * (upg.jump || 0));
+        CONFIG.POWERUPS.MAGNET_RADIUS = 130 + 35 * (upg.magnet || 0);
+        if (upg.shield) this.player.shieldTimer = 6 * upg.shield;
         this._seasonGate = 0;
         this.camera.reset(this.player.x);
         this.input.resetState();
@@ -1257,11 +1309,11 @@
               }
             }
 
-            if (this.player.magnetTimer > 0) {
+            if (this.player.magnetTimer > 0 || (this.player.skills || []).includes('pet_bird')) {
               const dx = (this.player.x + this.player.w / 2) - (c.x + c.w / 2);
               const dy = (this.player.y + this.player.h / 2) - (c.y + c.h / 2);
               const dist = Math.hypot(dx, dy);
-              if (dist < CONFIG.POWERUPS.MAGNET_RADIUS && dist > 1) {
+              if (dist < (this.player.magnetTimer > 0 ? CONFIG.POWERUPS.MAGNET_RADIUS : 95) && dist > 1) {
                 c.x += (dx / dist) * 320 * dt;
                 c.y += (dy / dist) * 320 * dt;
               }
@@ -1685,6 +1737,14 @@
               `${ach.icon} PENCAPAIAN: ${ach.name}! +${ach.reward} KOIN`, '#facc15', 'milestone');
             this.audio.coin(true);
           }
+        }
+        const zone = Math.floor(dist / 2000);
+        if (zone > (this._zone || 0)) {
+          this._zone = zone;
+          const zones = ['💎 GUA KRISTAL', '🏡 DESA PETANI', '🏛️ RERUNTUHAN KUNO', '🌋 LEMBAH API'];
+          this.addFloatingText(this.player.x + 40, this.player.y - 100,
+            `✨ ZONA KHUSUS: ${zones[(zone - 1) % 4]} ✨`, '#c084fc', 'milestone');
+          this.storage.addTotalCoins(50);
         }
         // Bonus gerbang musim: tiap kelipatan 500m sekali per lari
         const gate = Math.floor(dist / 500);

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'offline-adventure-v3.18.0';
+const CACHE_VERSION = 'offline-adventure-v3.19.0';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -37,6 +37,7 @@ const PRECACHE_ASSETS = [
   './assets/items/skill_double.png',
   './assets/items/skill_wall.png',
   './assets/enemies/boss.png',
+  './assets/items/skill_pet.png',
   './assets/kenney/tiles.png',
   './assets/world/autotile_spring.png',
   './assets/world/parallax_spring_far.png',

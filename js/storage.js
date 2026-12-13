@@ -206,6 +206,17 @@
         try { localStorage.setItem(CONFIG.STORAGE_KEYS.DAILY, serialized); } catch {}
       }
 
+      getUpgrades() {
+        try { return JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEYS.UPGRADES) || this.memoryFallback[CONFIG.STORAGE_KEYS.UPGRADES]) || {}; }
+        catch { return {}; }
+      }
+      setUpgrade(id, level) {
+        const u = this.getUpgrades(); u[id] = level;
+        const serialized = JSON.stringify(u);
+        this.memoryFallback[CONFIG.STORAGE_KEYS.UPGRADES] = serialized;
+        try { localStorage.setItem(CONFIG.STORAGE_KEYS.UPGRADES, serialized); } catch {}
+      }
+
       getPlayerName() {
         try {
           let name = localStorage.getItem(CONFIG.STORAGE_KEYS.PLAYER_NAME) || this.memoryFallback[CONFIG.STORAGE_KEYS.PLAYER_NAME];
