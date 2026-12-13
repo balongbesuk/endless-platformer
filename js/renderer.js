@@ -174,7 +174,7 @@
 
         // Render Titan Drone Mini-Boss jika ada
         if (boss && !boss.defeated) {
-          this._drawBoss(ctx, Math.floor(boss.x - camX), Math.floor(boss.y - camY), boss, time, camX, camY);
+          this._drawBoss(ctx, Math.floor(boss.x - camX), Math.floor(boss.y - camY), boss, time, camX, camY, player.x);
         }
 
         // 6. Render Karakter Utama
@@ -1537,7 +1537,7 @@
         }
       }
 
-      _drawBoss(ctx, x, y, boss, time, camX = 0, camY = 0) {
+      _drawBoss(ctx, x, y, boss, time, camX = 0, camY = 0, playerX = 0) {
         ctx.save();
         const isEnraged = boss.hp <= 1;
 
@@ -1590,7 +1590,7 @@
           // Bos = kelelawar chibi raksasa bermahkota (Titan Drone terbang)
           const fr = Math.floor(time * 6) & 1;
           const bs = 96;
-          if ((boss.vx || 0) > 0) {
+          if (playerX > boss.x + boss.w / 2) { // menghadap pemain
             ctx.save(); ctx.translate(drawX + boss.w / 2, 0); ctx.scale(-1, 1);
             ctx.drawImage(TANK, fr * 96, 0, 96, 96, -bs / 2, drawY + boss.h - bs, bs, bs);
             ctx.restore();
