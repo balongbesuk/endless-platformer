@@ -117,6 +117,14 @@
         }
       }
 
+      chest() {
+        [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => this.playTone(f, f, 0.16, 'triangle', 0.14), i * 90));
+      }
+
+      flap() {
+        this.playTone(300, 140, 0.09, 'sine', 0.05);
+      }
+
       jump() {
         this.playTone(190, 480, 0.14, 'square', 0.1);
       }

@@ -255,6 +255,9 @@
         const skinsContainer = document.getElementById('skins-container');
         const emotesContainer = document.getElementById('emotes-container');
         const skillsContainer = document.getElementById('skills-container');
+        const tabAch = document.getElementById('tab-shop-ach');
+        const achContainer = document.getElementById('ach-container');
+        const hideAch = () => { if (tabAch) tabAch.classList.remove('active'); if (achContainer) achContainer.classList.add('hidden'); };
         const shopSubtitle = document.getElementById('shop-subtitle');
 
         if (tabSkins && tabEmotes) {
@@ -262,6 +265,7 @@
             tabSkins.classList.add('active');
             tabEmotes.classList.remove('active');
             if (tabSkills) tabSkills.classList.remove('active');
+            hideAch();
             if (skinsContainer) skinsContainer.classList.remove('hidden');
             if (emotesContainer) emotesContainer.classList.add('hidden');
             if (skillsContainer) skillsContainer.classList.add('hidden');
@@ -272,6 +276,7 @@
             tabEmotes.classList.add('active');
             tabSkins.classList.remove('active');
             if (tabSkills) tabSkills.classList.remove('active');
+            hideAch();
             if (skinsContainer) skinsContainer.classList.add('hidden');
             if (emotesContainer) emotesContainer.classList.remove('hidden');
             if (skillsContainer) skillsContainer.classList.add('hidden');
@@ -282,11 +287,24 @@
             tabSkills.classList.add('active');
             tabSkins.classList.remove('active');
             tabEmotes.classList.remove('active');
+            hideAch();
             if (skinsContainer) skinsContainer.classList.add('hidden');
             if (emotesContainer) emotesContainer.classList.add('hidden');
             if (skillsContainer) skillsContainer.classList.remove('hidden');
             if (shopSubtitle) shopSubtitle.textContent = 'Beli skill permanen dengan koin: Double Jump & Wall Climb!';
             this._renderSkillsUI();
+          });
+          if (tabAch) tabAch.addEventListener('click', () => {
+            tabAch.classList.add('active');
+            tabSkins.classList.remove('active');
+            tabEmotes.classList.remove('active');
+            if (tabSkills) tabSkills.classList.remove('active');
+            if (skinsContainer) skinsContainer.classList.add('hidden');
+            if (emotesContainer) emotesContainer.classList.add('hidden');
+            if (skillsContainer) skillsContainer.classList.add('hidden');
+            if (achContainer) achContainer.classList.remove('hidden');
+            if (shopSubtitle) shopSubtitle.textContent = 'Pencapaian permanen berhadiah koin. Terbuka sekali, hadiah langsung masuk!';
+            this._renderAchievementsUI();
           });
         }
 
@@ -507,6 +525,20 @@
             }
           });
         });
+      }
+
+      _renderAchievementsUI() {
+        const c = document.getElementById('ach-container');
+        if (!c) return;
+        const owned = this.storage.getAchievements();
+        c.innerHTML = ACHIEVEMENTS.map(a => {
+          const got = owned.includes(a.id);
+          return `<div class="skin-card ${got ? 'selected' : ''}" style="${got ? '' : 'opacity:0.55;filter:grayscale(0.7);'}">
+            <div style="font-size:26px;">${a.icon}</div>
+            <div style="flex:1;"><div class="name">${a.name}</div><div class="desc">${a.desc}</div></div>
+            <div style="font-weight:bold;color:${got ? '#4ade80' : '#facc15'};">${got ? '✓' : '+' + a.reward + ' 💰'}</div>
+          </div>`;
+        }).join('');
       }
 
       _renderSkillsUI() {
@@ -869,12 +901,14 @@
             phase: 0,
             defeated: false
           };
-          this.addFloatingText(this.player.x + 80, 100, `⚠️ CYBER-TITAN MK-${bossTier} INCOMING! ⚠️`, '#ef4444');
+          this.addFloatingText(this.player.x + 80, 100, `⚠️ RAJA KELELAWAR MK-${bossTier} INCOMING! ⚠️`, '#ef4444');
         }
 
         // Update Titan Drone Mini-Boss AI, Attacks & Collision
         if (this.boss && !this.boss.defeated) {
           const boss = this.boss;
+          this._flapTimer = (this._flapTimer || 0) - dt;
+          if (this._flapTimer <= 0) { this._flapTimer = 0.33; this.audio.flap(); }
           const isEnraged = boss.hp <= 1;
 
           // Batas layar horizontal tempat bos bertarung
@@ -1017,7 +1051,7 @@
                 this.storage.addTotalCoins(coinReward);
                 this.camera.shake(0.5, 10);
                 this.particles.spawn(boss.x + 24, boss.y + 18, 45, '#f59e0b', 250);
-                this.addFloatingText(boss.x + 24, boss.y - 18, `🏆 TITAN MK-${bTier} HANCUR! +${scoreReward} PTS (+${coinReward} KOIN) 🏆`, '#facc15');
+                this.addFloatingText(boss.x + 24, boss.y - 18, `🏆 RAJA KELELAWAR MK-${bTier} HANCUR! +${scoreReward} PTS (+${coinReward} KOIN) 🏆`, '#facc15');
 
                 // Hamburkan koin emas & permata dengan efek animasi letupan air mancur fisik (Fountain Burst)
                 const bCenterX = boss.x + boss.w / 2;
@@ -1310,6 +1344,24 @@
               } else if (pu.type === 'magnet') {
                 this.player.magnetTimer = CONFIG.POWERUPS.MAGNET_DURATION;
                 this.addFloatingText(pu.x + 10, pu.y - 12, 'MAGNET AKTIF!', '#a855f7');
+              } else if (pu.type === 'key') {
+                this.hasKey = true;
+                this.addFloatingText(pu.x + 10, pu.y - 12, '🗝️ KUNCI EMAS! Cari peti harta!', '#facc15', 'milestone');
+              } else if (pu.type === 'chest') {
+                if (this.hasKey) {
+                  this.hasKey = false;
+                  this.storage.addTotalCoins(100);
+                  this.scoring.score += 500;
+                  this.audio.chest();
+                  this.addFloatingText(pu.x + 10, pu.y - 12, '🎁 PETI TERBUKA! +100 KOIN', '#facc15', 'milestone');
+                  this.particles.spawn(pu.x + 14, pu.y + 10, 26, '#facc15', 170);
+                } else {
+                  pu.collected = false;
+                  if (!this._chestHintAt || this.globalTime - this._chestHintAt > 3) {
+                    this._chestHintAt = this.globalTime;
+                    this.addFloatingText(pu.x + 10, pu.y - 12, '🔒 Terkunci! Cari kunci emas', '#fca5a5');
+                  }
+                }
               } else if (pu.type === 'life') {
                 this.scoring.lives = Math.min(CONFIG.SCORING.MAX_LIVES, this.scoring.lives + 1);
                 this.addFloatingText(pu.x + 10, pu.y - 12, '+1 EXTRA NYAWA!', '#22c55e');

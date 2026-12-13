@@ -537,6 +537,15 @@
 
         this.lastExitY = currentY;
         this._populateScenery(seg, rng);
+        // Kunci & peti harta tiap ~760m (kunci 3 segmen sebelum peti)
+        const cyc = index % 38;
+        if (cyc === 35 || cyc === 0) {
+          const gp = seg.platforms.find(p => p.type === 'ground' && p.w >= 120) || seg.platforms[0];
+          if (gp) seg.powerups.push({
+            id: `kc_${index}`, x: gp.x + gp.w / 2 - 14, y: gp.y - 34, w: 28, h: 28,
+            type: cyc === 35 ? 'key' : 'chest', collected: false
+          });
+        }
         return seg;
       }
 

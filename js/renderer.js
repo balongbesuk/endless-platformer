@@ -225,6 +225,16 @@
         const radius = lerp(cur[3], nxt[3], fadeBlend) * (1 + Math.sin(time * 7) * 0.03); // kedip halus
 
         ctx.save();
+        // Siklus malam tiap 1.000m: fase 700-1.000m gelap bertahap
+        const distM = Math.max(0, player.x / CONFIG.WORLD.PIXELS_PER_METER);
+        const phase = distM % 1000;
+        const night = phase < 650 ? 0 : phase < 800 ? (phase - 650) / 150 : phase < 950 ? 1 : 1 - (phase - 950) / 50;
+        if (night > 0) {
+          ctx.globalCompositeOperation = 'multiply';
+          const v = Math.round(255 - night * 150);
+          ctx.fillStyle = `rgb(${Math.round(v * 0.82)},${Math.round(v * 0.88)},${v})`;
+          ctx.fillRect(0, 0, W, H);
+        }
         // Ambient tint musim
         ctx.globalCompositeOperation = 'overlay';
         ctx.fillStyle = `rgba(${tint},${ambient})`;
@@ -1057,6 +1067,15 @@
         const bob = Math.floor(Math.sin(time * 4) * 3);
         const py = y + bob;
 
+        if (type === 'key' || type === 'chest') {
+          const kImg = ITEMS[type === 'key' ? 'key' : 'crate'];
+          if (kImg && kImg.complete && kImg.naturalWidth) {
+            ctx.fillStyle = 'rgba(250,204,21,0.30)';
+            ctx.beginPath(); ctx.arc(x + 14, py + 14, 20, 0, Math.PI * 2); ctx.fill();
+            ctx.drawImage(kImg, x - 4, py - 4, 36, 36);
+            return;
+          }
+        }
         const imgKey = type === 'mushroom' ? 'mushroom_super' : (type === 'shield' ? 'shield_melon' : (type === 'magnet' ? 'magnet_pineapple' : 'life_apple'));
         const img = ITEMS[imgKey];
         if (img && img.complete && img.naturalWidth) {
@@ -1675,7 +1694,7 @@
         ctx.fillStyle = '#f87171';
         ctx.font = 'bold 9px "Courier New", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(boss.tier ? `⚠️ TITAN DRONE MK-${boss.tier} (BOSS) ⚠️` : '⚠️ TITAN DRONE (BOSS) ⚠️', W / 2, by + 1);
+        ctx.fillText(boss.tier ? `⚠️ RAJA KELELAWAR MK-${boss.tier} (BOSS) ⚠️` : '⚠️ RAJA KELELAWAR (BOSS) ⚠️', W / 2, by + 1);
 
         // HP fill
         ctx.fillStyle = '#334155';
@@ -1700,7 +1719,7 @@
         ctx.shadowColor = '#000';
         ctx.shadowOffsetX = 2;
         ctx.shadowOffsetY = 2;
-        ctx.fillText('⚠️ PERINGATAN: CYBER-TITAN MENDEKAT! ⚠️', CONFIG.CANVAS_WIDTH / 2, 80);
+        ctx.fillText('⚠️ PERINGATAN: RAJA KELELAWAR MENDEKAT! ⚠️', CONFIG.CANVAS_WIDTH / 2, 80);
         ctx.restore();
       }
 
@@ -1728,7 +1747,7 @@
               // Animasi klasik transformasi membesar / mengecil bergantian
               if ((Math.floor(time * 24) & 1) === 0) isRenderBig = !isRenderBig;
             }
-            const baseSize = skin === 'petani' ? 42 : 32;
+            const baseSize = 40;
             const sprW = isRenderBig ? baseSize + 16 : baseSize;
             const sprH = sprW;
             const ox = Math.round((player.w - sprW) / 2);
