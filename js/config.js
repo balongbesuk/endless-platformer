@@ -119,25 +119,25 @@
 
     const SKINS_CATALOG = Object.freeze([
       { id: 'scout', name: 'Ninja Frog', price: 0, desc: 'Katak ninja lincah (Bawaan)', color: '#38bdf8' },
-      { id: 'ninja', name: 'Mask Dude', price: 50, desc: 'Pria bertopeng bulu warna-warni', color: '#06b6d4' },
-      { id: 'knight', name: 'Pink Man', price: 100, desc: 'Si mungil putih-merah muda yang imut', color: '#facc15' },
-      { id: 'retro', name: 'Virtual Guy', price: 150, desc: 'Sosok biru bergaya digital klasik', color: '#8bac0f' },
-      { id: 'petani', name: 'Petani Caping', price: 200, desc: 'Petani desa bertopi caping, siap panen koin', color: '#22a05a' }
+      { id: 'ninja', name: 'Mask Dude', price: 500, desc: 'Pria bertopeng bulu warna-warni', color: '#06b6d4' },
+      { id: 'knight', name: 'Pink Man', price: 1000, desc: 'Si mungil putih-merah muda yang imut', color: '#facc15' },
+      { id: 'retro', name: 'Virtual Guy', price: 1500, desc: 'Sosok biru bergaya digital klasik', color: '#8bac0f' },
+      { id: 'petani', name: 'Petani Caping', price: 2000, desc: 'Petani desa bertopi caping, siap panen koin', color: '#22a05a' }
     ]);
 
     const EMOTES_CATALOG = Object.freeze([
       { id: 'laugh', icon: '😂', name: 'Tertawa', price: 0, desc: 'Tawa santai tanpa beban (Bawaan)' },
-      { id: 'cry', icon: '😭', name: 'Menangis', price: 25, desc: 'Apes saat jatuh ke jurang' },
-      { id: 'thumbsup', icon: '👍', name: 'Mantap', price: 40, desc: 'Jempol sportivitas & kompak' },
-      { id: 'fire', icon: '🔥', name: 'Membara', price: 60, desc: 'Semangat lari kencang' },
-      { id: 'panic', icon: '💀', name: 'Tengkorak', price: 80, desc: 'Panik dibidik Bos Titan' },
-      { id: 'crown', icon: '👑', name: 'Mahkota', price: 120, desc: 'Raja skor petualang' }
+      { id: 'cry', icon: '😭', name: 'Menangis', price: 250, desc: 'Apes saat jatuh ke jurang' },
+      { id: 'thumbsup', icon: '👍', name: 'Mantap', price: 400, desc: 'Jempol sportivitas & kompak' },
+      { id: 'fire', icon: '🔥', name: 'Membara', price: 600, desc: 'Semangat lari kencang' },
+      { id: 'panic', icon: '💀', name: 'Tengkorak', price: 800, desc: 'Panik dibidik Bos Titan' },
+      { id: 'crown', icon: '👑', name: 'Mahkota', price: 1200, desc: 'Raja skor petualang' }
     ]);
 
     const SKILLS_CATALOG = Object.freeze([
-      { id: 'double_jump', icon: 'assets/items/skill_double.png', name: 'Double Jump', price: 300, desc: 'Tekan lompat lagi di udara untuk salto kedua. Menyelamatkan dari jurang!', color: '#38bdf8' },
-      { id: 'pet_bird', icon: 'assets/items/skill_pet.png', name: 'Burung Pendamping', price: 400, desc: 'Burung kecil mengikuti dan menarik koin terdekat.', color: '#60c8fa' },
-      { id: 'wall_climb', icon: 'assets/items/skill_wall.png', name: 'Wall Climb', price: 250, desc: 'Nempel & meluncur di dinding tebing, lompat memantul untuk memanjat.', color: '#4ade80' }
+      { id: 'double_jump', icon: 'assets/items/skill_double.png', name: 'Double Jump', price: 3000, desc: 'Tekan lompat lagi di udara untuk salto kedua. Menyelamatkan dari jurang!', color: '#38bdf8' },
+      { id: 'pet_bird', icon: 'assets/items/skill_pet.png', name: 'Burung Pendamping', price: 4000, desc: 'Burung kecil mengikuti dan menarik koin terdekat.', color: '#60c8fa' },
+      { id: 'wall_climb', icon: 'assets/items/skill_wall.png', name: 'Wall Climb', price: 2500, desc: 'Nempel & meluncur di dinding tebing, lompat memantul untuk memanjat.', color: '#4ade80' }
     ]);
 
     const ACHIEVEMENTS = Object.freeze([

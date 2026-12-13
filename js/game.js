@@ -596,9 +596,9 @@
       _renderUpgradesHtml() {
         const upg = this.storage.getUpgrades();
         const defs = [
-          { id: 'magnet', icon: '🧲', name: 'Magnet Koin', desc: 'Radius magnet +35/level', price: 150 },
-          { id: 'jump', icon: '👟', name: 'Sepatu Lompat', desc: 'Lompatan +4%/level', price: 200 },
-          { id: 'shield', icon: '🛡️', name: 'Perisai Awal', desc: 'Mulai dengan perisai 6 dtk/level', price: 300 }
+          { id: 'magnet', icon: '🧲', name: 'Magnet Koin', desc: 'Radius magnet +35/level', price: 1500 },
+          { id: 'jump', icon: '👟', name: 'Sepatu Lompat', desc: 'Lompatan +4%/level', price: 2000 },
+          { id: 'shield', icon: '🛡️', name: 'Perisai Awal', desc: 'Mulai dengan perisai 6 dtk/level', price: 3000 }
         ];
         return defs.map(u => {
           const lvl = upg[u.id] || 0;
@@ -640,7 +640,7 @@
         container.querySelectorAll('[data-upgrade]').forEach(btn => {
           btn.addEventListener('click', (e) => {
             const id = e.currentTarget.getAttribute('data-upgrade');
-            const prices = { magnet: 150, jump: 200, shield: 300 };
+            const prices = { magnet: 1500, jump: 2000, shield: 3000 };
             const lvl = this.storage.getUpgrades()[id] || 0;
             if (lvl < 3 && this.storage.spendTotalCoins(prices[id] * (lvl + 1))) {
               this.storage.setUpgrade(id, lvl + 1);
