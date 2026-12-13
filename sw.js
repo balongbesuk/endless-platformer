@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'offline-adventure-v3.12.0';
+const CACHE_VERSION = 'offline-adventure-v3.13.0';
 const PRECACHE_ASSETS = [
   './',
   './index.html',

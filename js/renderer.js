@@ -363,8 +363,9 @@
         const tObj = TREE_ASSETS[season];
         const img = tObj ? (tObj[variant] || tObj.large || tObj) : null;
         if (img && img.complete && img.naturalWidth) {
-          const w = img.naturalWidth;
-          const h = img.naturalHeight;
+          const scale = variant === 'large' ? 1.9 : 1.7;
+          const w = Math.round(img.naturalWidth * scale);
+          const h = Math.round(img.naturalHeight * scale);
           ctx.drawImage(img, Math.floor(x - w / 2), Math.floor(y - h), w, h);
           return;
         }
@@ -586,8 +587,8 @@
         if (kind === 'bush') {
           const bImg = BUSH_ASSETS[season];
           if (bImg && bImg.complete && bImg.naturalWidth) {
-            const bw = bImg.naturalWidth;
-            const bh = bImg.naturalHeight;
+            const bw = Math.round(bImg.naturalWidth * 1.6);
+            const bh = Math.round(bImg.naturalHeight * 1.6);
             ctx.drawImage(bImg, Math.floor(x - bw / 2), Math.floor(y - bh), bw, bh);
             return;
           }
@@ -1554,10 +1555,25 @@
           ctx.filter = (Math.floor(time * 16) & 1) ? 'drop-shadow(0 0 10px #ef4444) hue-rotate(320deg)' : 'drop-shadow(0 0 6px #f97316)';
         }
 
-        const C = KENNEY.chars;
-        if (C.complete && C.naturalWidth) {
-          // Kenney: kotak marah (tile 12) 24px diperbesar 2x -> 48x48
-          ctx.drawImage(C, 3 * 24, 24, 24, 24, drawX, drawY - 6, 48, 48);
+        const TANK = (typeof ENEMY_SPRITES !== 'undefined') ? ENEMY_SPRITES.tank : null;
+        if (TANK && TANK.complete && TANK.naturalWidth) {
+          // Bos = tank chibi raksasa bermahkota, baling-baling drone berputar
+          const fr = Math.floor(time * 6) & 1;
+          const bs = 96;
+          ctx.drawImage(TANK, fr * 32, 0, 32, 32, drawX + boss.w / 2 - bs / 2, drawY + boss.h - bs, bs, bs);
+          ctx.filter = 'none';
+          const cx = drawX + boss.w / 2, topY = drawY + boss.h - bs + 6;
+          ctx.fillStyle = '#211f30'; ctx.fillRect(cx - 22, topY - 14, 44, 16);
+          ctx.fillStyle = '#facc15'; ctx.fillRect(cx - 20, topY - 12, 40, 12);
+          ctx.fillStyle = '#facc15';
+          for (const sx of [-20, -4, 12]) ctx.fillRect(cx + sx, topY - 22, 8, 10);
+          ctx.fillStyle = '#ef4444'; ctx.fillRect(cx - 3, topY - 9, 6, 6);
+          const rot = Math.sin(time * 40) * 26;
+          ctx.fillStyle = 'rgba(226,232,240,0.85)';
+          ctx.fillRect(cx - rot, topY - 30, rot * 2, 3);
+          ctx.fillStyle = '#475569'; ctx.fillRect(cx - 2, topY - 28, 4, 8);
+        } else if (KENNEY.chars.complete && KENNEY.chars.naturalWidth) {
+          ctx.drawImage(KENNEY.chars, 3 * 24, 24, 24, 24, drawX, drawY - 6, 48, 48);
         } else {
           // Fallback box
           ctx.fillStyle = isEnraged ? '#ef4444' : '#eab308';
