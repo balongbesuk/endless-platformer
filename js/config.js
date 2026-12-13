@@ -112,7 +112,7 @@
 
     // Pixel Adventure 1 (CC0): items & powerups
     const ITEMS = Object.fromEntries([
-      'box_idle', 'box_break', 'shield_melon', 'magnet_pineapple', 'life_apple', 'mushroom_super'
+      'box_idle', 'box_break', 'shield_melon', 'magnet_pineapple', 'life_apple', 'mushroom_super', 'coin', 'gem_red', 'gem_blue', 'key', 'crate', 'platform_left', 'platform_mid', 'platform_right'
     ].map(k => [k, loadImage(`assets/items/${k}.png`)]));
 
     const SKINS_CATALOG = Object.freeze([

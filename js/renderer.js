@@ -884,6 +884,16 @@
           }
 
         } else if (type === 'brick') {
+          // Platform tanah-rumput chibi (kiri/tengah/kanan), fallback bata prosedural
+          const PL = ITEMS.platform_left, PM = ITEMS.platform_mid, PR = ITEMS.platform_right;
+          if (PL && PM && PR && PL.complete && PM.complete && PR.complete && PL.naturalWidth) {
+            const tile = 32;
+            for (let tx = x; tx < x + w; tx += tile) {
+              const img = tx === x ? PL : (tx + tile >= x + w ? PR : PM);
+              ctx.drawImage(img, tx, y - 6, Math.min(tile, x + w - tx), h + 12);
+            }
+            return;
+          }
           // Brick platform body
           ctx.fillStyle = '#a0571a';
           ctx.fillRect(x, y, w, h);
@@ -939,6 +949,18 @@
       }
 
       _drawCoin(ctx, x, y, special, time) {
+        // Koin & permata chibi baru (fallback Kenney)
+        const coinImg = special ? ITEMS.gem_blue : ITEMS.coin;
+        if (coinImg && coinImg.complete && coinImg.naturalWidth) {
+          if (special) {
+            const bob = Math.floor(Math.sin(time * 4) * 2);
+            ctx.drawImage(coinImg, x - 5, y - 5 + bob, 26, 26);
+          } else {
+            const fr = Math.floor(time * 8) % 4;
+            ctx.drawImage(coinImg, fr * 32, 0, 32, 32, x - 5, y - 5, 26, 26);
+          }
+          return;
+        }
         const T = KENNEY.tiles;
         if (T.complete && T.naturalWidth) {
           // Kenney: koin (151 depan, 152 samping), koin spesial = permata biru (67)
