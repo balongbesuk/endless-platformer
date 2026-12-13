@@ -727,10 +727,12 @@
         if (type === 'brick' || type === 'moving') {
           const PL = ITEMS.platform_left, PM = ITEMS.platform_mid, PR = ITEMS.platform_right;
           if (type === 'brick' && PL && PM && PR && PL.complete && PM.complete && PR.complete && PL.naturalWidth) {
-            for (let tx = x; tx < x + w; tx += 32) {
-              const img = tx === x ? PL : (tx + 32 >= x + w ? PR : PM);
-              ctx.drawImage(img, tx - (tx > x ? 2 : 0), y - 8, Math.min(34, x + w - tx + 2), h + 16);
-            }
+            // Tile ujung digambar utuh dari kedua sisi, tengah mengisi sisa
+            ctx.save(); ctx.beginPath(); ctx.rect(x, y - 8, w, h + 16); ctx.clip();
+            for (let tx = x + 30; tx < x + w - 30; tx += 30) ctx.drawImage(PM, tx, y - 8, 32, h + 16);
+            ctx.drawImage(PL, x, y - 8, 32, h + 16);
+            ctx.drawImage(PR, x + w - 32, y - 8, 32, h + 16);
+            ctx.restore();
             return;
           }
           if (type === 'moving') {
