@@ -723,6 +723,33 @@
           return;
         }
 
+        // Platform melayang chibi (tanah-rumput) & bergerak (papan kayu ber-outline)
+        if (type === 'brick' || type === 'moving') {
+          const PL = ITEMS.platform_left, PM = ITEMS.platform_mid, PR = ITEMS.platform_right;
+          if (type === 'brick' && PL && PM && PR && PL.complete && PM.complete && PR.complete && PL.naturalWidth) {
+            for (let tx = x; tx < x + w; tx += 32) {
+              const img = tx === x ? PL : (tx + 32 >= x + w ? PR : PM);
+              ctx.drawImage(img, tx, y - 8, Math.min(32, x + w - tx), h + 16);
+            }
+            return;
+          }
+          if (type === 'moving') {
+            ctx.fillStyle = '#211f30'; ctx.fillRect(x - 2, y - 2, w + 4, h + 4);
+            ctx.fillStyle = '#b07a45'; ctx.fillRect(x, y, w, h);
+            ctx.fillStyle = '#d19a5b'; ctx.fillRect(x, y, w, 5);
+            ctx.fillStyle = '#8a5a30';
+            for (let px = x + 16; px < x + w - 4; px += 24) ctx.fillRect(px, y + 2, 3, h - 4);
+            ctx.fillStyle = '#5b3a1e';
+            ctx.fillRect(x + 5, y + h - 6, 4, 4); ctx.fillRect(x + w - 9, y + h - 6, 4, 4);
+            ctx.fillStyle = '#facc15';
+            const cx = x + Math.floor(w / 2);
+            ctx.fillRect(cx - 7, y + Math.floor(h / 2) - 1, 14, 3);
+            ctx.fillRect(cx + 4, y + Math.floor(h / 2) - 4, 4, 3);
+            ctx.fillRect(cx + 4, y + Math.floor(h / 2) + 2, 4, 3);
+            return;
+          }
+        }
+
         const T = KENNEY.tiles;
         if (T.complete && T.naturalWidth) {
           const tile = (n, dx, dy, tw = 18, th = 18) => ctx.drawImage(T, (n % 20) * 18, ((n / 20) | 0) * 18, tw, th, dx, dy, tw, th);
