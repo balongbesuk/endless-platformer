@@ -133,8 +133,8 @@
     ]);
 
     const SKILLS_CATALOG = Object.freeze([
-      { id: 'double_jump', icon: '🌀', name: 'Double Jump', price: 300, desc: 'Tekan lompat lagi di udara untuk salto kedua. Menyelamatkan dari jurang!', color: '#38bdf8' },
-      { id: 'wall_climb', icon: '🧗', name: 'Wall Climb', price: 250, desc: 'Nempel & meluncur di dinding tebing, lompat memantul untuk memanjat.', color: '#4ade80' }
+      { id: 'double_jump', icon: 'assets/items/skill_double.png', name: 'Double Jump', price: 300, desc: 'Tekan lompat lagi di udara untuk salto kedua. Menyelamatkan dari jurang!', color: '#38bdf8' },
+      { id: 'wall_climb', icon: 'assets/items/skill_wall.png', name: 'Wall Climb', price: 250, desc: 'Nempel & meluncur di dinding tebing, lompat memantul untuk memanjat.', color: '#4ade80' }
     ]);
 
     const ACHIEVEMENTS = Object.freeze([

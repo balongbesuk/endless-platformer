@@ -594,30 +594,40 @@
         }
 
 
-        const T = KENNEY.tiles;
-        if (T.complete && T.naturalWidth) {
-          // Semak, batu, bunga, jamur 36x36
-          const n = { bush: 124, rock: 127, flower: 125, mushroom: 128, crystal: 125 }[kind] || 124;
-          ctx.drawImage(T, (n % 20) * 18, ((n / 20) | 0) * 18, 18, 18, x - 18, y - 36, 36, 36);
-
-          // Detail tematik di atas sprite kenney sesuai musim
-          if (season === 3) {
-            // Salju menumpuk di atas semak & batu saat musim dingin
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(x - 12, y - 38, 24, 4);
-            ctx.fillRect(x - 6, y - 40, 12, 3);
-          } else if (season === 2) {
-            // Nuansa rona daun gugur di semak
-            ctx.fillStyle = 'rgba(234, 88, 12, 0.4)';
-            ctx.fillRect(x - 14, y - 32, 28, 14);
-          } else if (season === 0) {
-            // Bunga sakura kecil di semak semi
-            ctx.fillStyle = '#f472b6';
-            ctx.fillRect(x - 6, y - 28, 3, 3);
-            ctx.fillRect(x + 4, y - 24, 3, 3);
+        // Scenery chibi ber-outline (batu/bunga/jamur/kristal/reruntuhan)
+        const OL = '#211f30';
+        const box = (bx, by, bw, bh, col) => { ctx.fillStyle = OL; ctx.fillRect(x + bx - 2, y + by - 2, bw + 4, bh + 4); ctx.fillStyle = col; ctx.fillRect(x + bx, y + by, bw, bh); };
+        if (kind === 'rock') {
+          box(-14, -16, 28, 16, '#64748b'); box(-9, -24, 18, 10, '#94a3b8');
+          ctx.fillStyle = '#cbd5e1'; ctx.fillRect(x - 6, y - 22, 8, 3);
+          ctx.fillStyle = season === 3 ? '#ffffff' : season === 2 ? '#f59e0b' : '#22c55e';
+          ctx.fillRect(x - 9, y - 26, 18, 4);
+        } else if (kind === 'flower') {
+          const fc = ['#f472b6', '#facc15', '#fb923c', '#93c5fd'][season];
+          for (const [fx, fh] of [[-10, 16], [2, 22], [12, 13]]) {
+            ctx.fillStyle = '#15803d'; ctx.fillRect(x + fx, y - fh, 3, fh);
+            box(fx - 5, -fh - 9, 13, 11, fc);
+            ctx.fillStyle = '#fff7ed'; ctx.fillRect(x + fx, y - fh - 6, 4, 4);
           }
-          return;
+        } else if (kind === 'mushroom') {
+          box(-5, -12, 10, 12, '#fef3c7');
+          const cap = ['#dc2626', '#dc2626', '#b45309', '#38bdf8'][season];
+          box(-14, -24, 28, 13, cap); box(-9, -29, 18, 7, cap);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(x - 8, y - 21, 4, 4); ctx.fillRect(x + 4, y - 19, 4, 4); ctx.fillRect(x - 2, y - 27, 3, 3);
+        } else if (kind === 'crystal') {
+          const cc = season === 3 ? '#38bdf8' : '#a855f7';
+          box(-4, -30, 9, 30, cc); box(-14, -18, 8, 18, cc); box(8, -22, 8, 22, cc);
+          ctx.fillStyle = 'rgba(255,255,255,0.75)';
+          ctx.fillRect(x - 2, y - 27, 3, 10); ctx.fillRect(x + 10, y - 19, 3, 7);
+        } else if (kind.startsWith('stone_')) {
+          box(-15, -26, 10, 26, '#94a3b8'); box(6, -20, 10, 20, '#94a3b8'); box(-17, -32, 36, 8, '#cbd5e1');
+          ctx.fillStyle = season === 3 ? '#ffffff' : '#22c55e'; ctx.fillRect(x - 17, y - 35, 36, 4);
+        } else {
+          const bImg = BUSH_ASSETS[season];
+          if (bImg && bImg.complete && bImg.naturalWidth) ctx.drawImage(bImg, x - 18, y - 26, 36, 26);
         }
+        return;
 
         // Fallback procedural scenery jika tilesheet Kenney belum termuat
         if (kind === 'bush') {

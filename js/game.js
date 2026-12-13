@@ -526,7 +526,7 @@
             ? `<button class="skin-btn btn-active" disabled style="width:100%;">TERBUKA ✓</button>`
             : `<button class="skin-btn btn-buy btn-buy-skill" data-skill="${sk.id}" data-price="${sk.price}" ${canAfford ? '' : 'style="opacity:0.5;"'}>BUKA (${sk.price} 💰)</button>`;
           card.innerHTML = `
-            <div style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.3);border-radius:4px;flex-shrink:0;font-size:22px;">${sk.icon}</div>
+            <div style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.3);border-radius:4px;flex-shrink:0;font-size:22px;"><img src="${sk.icon}" alt="${sk.name}" style="width:30px;height:30px;image-rendering:pixelated;"></div>
             <div style="flex:1;min-width:0;">
               <div class="name" style="color:${sk.color};">${sk.name}</div>
               <div class="desc">${sk.desc}</div>
@@ -1541,7 +1541,7 @@
         if (c.skills !== skillKey && h.skills) {
           c.skills = skillKey;
           h.skills.innerHTML = SKILLS_CATALOG.map(sk =>
-            `<span class="hud-skill ${skillKey.includes(sk.id) ? 'owned' : 'locked'}" title="${sk.name}${skillKey.includes(sk.id) ? '' : ' (beli di Toko)'}">${sk.icon}</span>`).join('');
+            `<span class="hud-skill ${skillKey.includes(sk.id) ? 'owned' : 'locked'}" title="${sk.name}${skillKey.includes(sk.id) ? '' : ' (beli di Toko)'}"><img src="${sk.icon}" alt="${sk.name}" style="width:18px;height:18px;vertical-align:-3px;image-rendering:pixelated;"></span>`).join('');
         }
 
         // Paket F: pencapaian + bonus gerbang musim tiap 500m
