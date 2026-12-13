@@ -729,7 +729,7 @@
           if (type === 'brick' && PL && PM && PR && PL.complete && PM.complete && PR.complete && PL.naturalWidth) {
             for (let tx = x; tx < x + w; tx += 32) {
               const img = tx === x ? PL : (tx + 32 >= x + w ? PR : PM);
-              ctx.drawImage(img, tx, y - 8, Math.min(32, x + w - tx), h + 16);
+              ctx.drawImage(img, tx - (tx > x ? 2 : 0), y - 8, Math.min(34, x + w - tx + 2), h + 16);
             }
             return;
           }
@@ -1730,18 +1730,20 @@
               // Animasi klasik transformasi membesar / mengecil bergantian
               if ((Math.floor(time * 24) & 1) === 0) isRenderBig = !isRenderBig;
             }
-            const sprW = isRenderBig ? 48 : 32;
-            const sprH = isRenderBig ? 48 : 32;
+            const baseSize = skin === 'petani' ? 42 : 32;
+            const sprW = isRenderBig ? baseSize + 16 : baseSize;
+            const sprH = sprW;
             const ox = Math.round((player.w - sprW) / 2);
             const oy = player.h - sprH;
-            const fr = Math.floor(player.animTimer) % (img.naturalWidth >> 5);
+            const frameSize = img.naturalHeight;
+            const fr = Math.floor(player.animTimer) % Math.max(1, Math.floor(img.naturalWidth / frameSize));
             ctx.save();
             if (f < 0) {
               ctx.translate(x + player.w, 0);
               ctx.scale(-1, 1);
-              ctx.drawImage(img, fr * 32, 0, 32, 32, ox, y + oy, sprW, sprH);
+              ctx.drawImage(img, fr * frameSize, 0, frameSize, frameSize, ox, y + oy, sprW, sprH);
             } else {
-              ctx.drawImage(img, fr * 32, 0, 32, 32, x + ox, y + oy, sprW, sprH);
+              ctx.drawImage(img, fr * frameSize, 0, frameSize, frameSize, x + ox, y + oy, sprW, sprH);
             }
             ctx.restore();
           } else {
