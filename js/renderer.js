@@ -1590,7 +1590,13 @@
           // Bos = kelelawar chibi raksasa bermahkota (Titan Drone terbang)
           const fr = Math.floor(time * 6) & 1;
           const bs = 96;
-          ctx.drawImage(TANK, fr * 96, 0, 96, 96, drawX + boss.w / 2 - bs / 2, drawY + boss.h - bs, bs, bs);
+          if ((boss.vx || 0) > 0) {
+            ctx.save(); ctx.translate(drawX + boss.w / 2, 0); ctx.scale(-1, 1);
+            ctx.drawImage(TANK, fr * 96, 0, 96, 96, -bs / 2, drawY + boss.h - bs, bs, bs);
+            ctx.restore();
+          } else {
+            ctx.drawImage(TANK, fr * 96, 0, 96, 96, drawX + boss.w / 2 - bs / 2, drawY + boss.h - bs, bs, bs);
+          }
         } else if (KENNEY.chars.complete && KENNEY.chars.naturalWidth) {
           ctx.drawImage(KENNEY.chars, 3 * 24, 24, 24, 24, drawX, drawY - 6, 48, 48);
         } else {
