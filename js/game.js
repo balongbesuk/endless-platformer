@@ -655,6 +655,7 @@
         this.player.reset(120, CONFIG.WORLD.GROUND_Y - 40);
         this.player.skin = this.storage.getSelectedSkin();
         this.player.skills = this.storage.getUnlockedSkills();
+        this._seasonGate = 0;
         this.camera.reset(this.player.x);
         this.input.resetState();
         this.accumulator = 0;
@@ -1543,6 +1544,9 @@
             `<span class="hud-skill ${skillKey.includes(sk.id) ? 'owned' : 'locked'}" title="${sk.name}${skillKey.includes(sk.id) ? '' : ' (beli di Toko)'}">${sk.icon}</span>`).join('');
         }
 
+        // Paket F: pencapaian + bonus gerbang musim tiap 500m
+        this._checkAchievements();
+
         const fTime = this.scoring.formatTime();
         if (c.time !== fTime) {
           c.time = fTime;
@@ -1562,6 +1566,35 @@
         if (c.badges !== badges) {
           c.badges = badges;
           h.pBar.innerHTML = badges;
+        }
+      }
+
+      _checkAchievements() {
+        if (this.state !== 'PLAYING') return;
+        const dist = this.scoring.maxDistanceMeters;
+        const cond = {
+          dist100: dist >= 100, dist500: dist >= 500, dist1000: dist >= 1000, dist2000: dist >= 2000,
+          coins100: this.scoring.coins >= 100,
+          skills2: (this.player.skills || []).length >= 2,
+          petani: this.storage.getUnlockedSkins().includes('petani')
+        };
+        for (const ach of ACHIEVEMENTS) {
+          if (cond[ach.id] && this.storage.unlockAchievement(ach.id)) {
+            this.storage.addTotalCoins(ach.reward);
+            this.addFloatingText(this.player.x + 40, this.player.y - 60,
+              `${ach.icon} PENCAPAIAN: ${ach.name}! +${ach.reward} KOIN`, '#facc15', 'milestone');
+            this.audio.coin(true);
+          }
+        }
+        // Bonus gerbang musim: tiap kelipatan 500m sekali per lari
+        const gate = Math.floor(dist / 500);
+        if (gate > (this._seasonGate || 0)) {
+          this._seasonGate = gate;
+          if (gate > 0) {
+            this.storage.addTotalCoins(25);
+            this.addFloatingText(this.player.x + 40, this.player.y - 84,
+              `🚪 GERBANG MUSIM ${gate * 500}m! +25 KOIN`, '#4ade80', 'milestone');
+          }
         }
       }
 

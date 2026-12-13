@@ -172,6 +172,24 @@
         return false;
       }
 
+      getAchievements() {
+        try {
+          const val = localStorage.getItem(CONFIG.STORAGE_KEYS.ACHIEVEMENTS);
+          const parsed = JSON.parse(val || this.memoryFallback[CONFIG.STORAGE_KEYS.ACHIEVEMENTS]);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch { return []; }
+      }
+
+      unlockAchievement(id) {
+        const list = this.getAchievements();
+        if (list.includes(id)) return false;
+        list.push(id);
+        const serialized = JSON.stringify(list);
+        this.memoryFallback[CONFIG.STORAGE_KEYS.ACHIEVEMENTS] = serialized;
+        try { localStorage.setItem(CONFIG.STORAGE_KEYS.ACHIEVEMENTS, serialized); } catch {}
+        return true;
+      }
+
       getPlayerName() {
         try {
           let name = localStorage.getItem(CONFIG.STORAGE_KEYS.PLAYER_NAME) || this.memoryFallback[CONFIG.STORAGE_KEYS.PLAYER_NAME];

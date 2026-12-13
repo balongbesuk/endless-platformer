@@ -63,6 +63,7 @@
         UNLOCKED_SKINS: 'oa_unlocked_skins_v1',
         UNLOCKED_EMOTES: 'oa_unlocked_emotes_v1',
         UNLOCKED_SKILLS: 'oa_unlocked_skills_v1',
+        ACHIEVEMENTS: 'oa_achievements_v1',
         LEADERBOARD: 'oa_arcade_leaderboard_v1',
         GLOBAL_LEADERBOARD: 'oa_global_leaderboard_v1',
         PLAYER_NAME: 'oa_player_name_v1'
@@ -133,6 +134,16 @@
       { id: 'wall_climb', icon: '🧗', name: 'Wall Climb', price: 250, desc: 'Nempel & meluncur di dinding tebing, lompat memantul untuk memanjat.', color: '#4ade80' }
     ]);
 
+    const ACHIEVEMENTS = Object.freeze([
+      { id: 'dist100', icon: '🏃', name: 'Pemanasan', desc: 'Capai 100 meter', reward: 10 },
+      { id: 'dist500', icon: '🌸', name: 'Satu Musim', desc: 'Capai 500 meter', reward: 25 },
+      { id: 'dist1000', icon: '🍂', name: 'Dua Musim', desc: 'Capai 1.000 meter', reward: 50 },
+      { id: 'dist2000', icon: '❄️', name: 'Empat Musim', desc: 'Capai 2.000 meter', reward: 100 },
+      { id: 'coins100', icon: '💰', name: 'Pemburu Koin', desc: 'Kumpulkan 100 koin dalam satu lari', reward: 25 },
+      { id: 'skills2', icon: '⚡', name: 'Master Skill', desc: 'Miliki Double Jump + Wall Climb', reward: 50 },
+      { id: 'petani', icon: '👒', name: 'Anak Desa', desc: 'Buka skin Petani Caping', reward: 25 }
+    ]);
+
     const DEFAULT_GLOBAL_LEADERBOARD = Object.freeze([
       { id: 'g_1', name: 'ZENITH', score: 12500, timestamp: 1710000000000, region: 'GLOBAL' },
       { id: 'g_2', name: 'SHADOW', score: 9800, timestamp: 1710000000000, region: 'GLOBAL' },
@@ -154,4 +165,5 @@ window.ITEMS = ITEMS;
 window.SKINS_CATALOG = SKINS_CATALOG;
 window.EMOTES_CATALOG = EMOTES_CATALOG;
 window.SKILLS_CATALOG = SKILLS_CATALOG;
+window.ACHIEVEMENTS = ACHIEVEMENTS;
 window.DEFAULT_GLOBAL_LEADERBOARD = DEFAULT_GLOBAL_LEADERBOARD;
