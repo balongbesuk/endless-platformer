@@ -1585,14 +1585,14 @@
           ctx.filter = (Math.floor(time * 16) & 1) ? 'drop-shadow(0 0 10px #ef4444) hue-rotate(320deg)' : 'drop-shadow(0 0 6px #f97316)';
         }
 
-        const TANK = (typeof ENEMY_SPRITES !== 'undefined') ? ENEMY_SPRITES.tank : null;
+        const TANK = (typeof ENEMY_SPRITES !== 'undefined') ? ENEMY_SPRITES.flyer : null;
         if (TANK && TANK.complete && TANK.naturalWidth) {
-          // Bos = tank chibi raksasa bermahkota, baling-baling drone berputar
+          // Bos = kelelawar chibi raksasa bermahkota (Titan Drone terbang)
           const fr = Math.floor(time * 6) & 1;
           const bs = 96;
           ctx.drawImage(TANK, fr * 32, 0, 32, 32, drawX + boss.w / 2 - bs / 2, drawY + boss.h - bs, bs, bs);
           ctx.filter = 'none';
-          const cx = drawX + boss.w / 2, topY = drawY + boss.h - bs + 6;
+          const cx = drawX + boss.w / 2, topY = drawY + boss.h - bs + 18;
           ctx.fillStyle = '#211f30'; ctx.fillRect(cx - 22, topY - 14, 44, 16);
           ctx.fillStyle = '#facc15'; ctx.fillRect(cx - 20, topY - 12, 40, 12);
           ctx.fillStyle = '#facc15';
