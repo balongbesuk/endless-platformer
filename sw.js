@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'offline-adventure-v3.8.1';
+const CACHE_VERSION = 'offline-adventure-v3.9.0';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -21,6 +21,11 @@ const PRECACHE_ASSETS = [
   './icon.svg',
   './icon-192.png',
   './icon-512.png',
+  './assets/enemies/walker.png',
+  './assets/enemies/jumper.png',
+  './assets/enemies/flyer.png',
+  './assets/enemies/bee.png',
+  './assets/enemies/tank.png',
   './assets/kenney/tiles.png',
   './assets/world/autotile_spring.png',
   './assets/world/parallax_spring_far.png',

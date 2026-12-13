@@ -122,7 +122,10 @@ Game ini menggunakan aset berkualitas tinggi berlisensi bebas (**Creative Common
 3. **Skin Petani Caping**
    - *Aset:* Sprite sheet petani caping dibuat Ilham dengan ChatGPT (13 Des 2026), dipotong & didaftarkan frame 32px oleh Muse.
    - *Lisensi:* Milik proyek ini.
-4. **Nature Scenery Assets**
+4. **Musuh Chibi**
+   - *Aset:* Sprite sheet musuh dibuat Ilham dengan ChatGPT (13 Des 2026), dipotong frame 32px oleh Muse.
+   - *Lisensi:* Milik proyek ini.
+5. **Nature Scenery Assets**
    - *Aset:* Pixel Art Pepohonan & Semak Tematik 4 Musim (Sakura Jepang, Oak Hijau, Maple Jingga, Pinus Salju).
    - *Lisensi:* CC0 / Public Domain.
 

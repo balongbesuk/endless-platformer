@@ -102,6 +102,9 @@
       mid: loadImage(`assets/world/parallax_${k}_mid.png`)
     }));
 
+    // Musuh chibi (sprite sheet buatan Ilham via ChatGPT, 13 Des 2026)
+    const ENEMY_SPRITES = Object.fromEntries(['walker','jumper','flyer','bee','tank'].map(k => [k, loadImage(`assets/enemies/${k}.png`)]));
+
     const BUSH_ASSETS = ['spring', 'summer', 'autumn', 'winter'].map(k => loadImage(`assets/scenery/bush_${k}.png`));
 
     // Pixel Adventure 1 (CC0): effects
@@ -160,6 +163,7 @@ window.KENNEY = KENNEY;
 window.TREE_ASSETS = TREE_ASSETS;
 window.BUSH_ASSETS = BUSH_ASSETS;
 window.WORLD_ASSETS = WORLD_ASSETS;
+window.ENEMY_SPRITES = ENEMY_SPRITES;
 window.EFFECTS = EFFECTS;
 window.ITEMS = ITEMS;
 window.SKINS_CATALOG = SKINS_CATALOG;

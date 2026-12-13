@@ -1096,6 +1096,26 @@
       }
 
       _drawEnemy(ctx, x, y, en, time) {
+        // Musuh chibi baru (fallback Kenney bila belum termuat)
+        const ES = (typeof ENEMY_SPRITES !== 'undefined') ? ENEMY_SPRITES[en.type] : null;
+        if (ES && ES.complete && ES.naturalWidth) {
+          const speed = en.type === 'bee' ? 12 : 6;
+          const fr = Math.floor(time * speed) & 1;
+          const size = en.type === 'tank' ? 52 : 42;
+          ctx.save();
+          if (en.hitTimer > 0 && (Math.floor(time * 28) & 1)) ctx.filter = 'brightness(2.2)';
+          if (en.vx > 0) { ctx.translate(x + en.w, 0); ctx.scale(-1, 1); ctx.drawImage(ES, fr * 32, 0, 32, 32, -Math.round((size - en.w) / 2) - en.w + en.w, y + en.h - size, size, size); }
+          else ctx.drawImage(ES, fr * 32, 0, 32, 32, x - Math.round((size - en.w) / 2), y + en.h - size, size, size);
+          ctx.restore();
+          if (en.type === 'tank' && en.maxHp > 1 && en.hp < en.maxHp && !en.defeated) {
+            const barW = 32, barX = x + Math.round((en.w - barW) / 2), barY = y - 16;
+            ctx.fillStyle = 'rgba(0,0,0,0.65)'; ctx.fillRect(barX - 1, barY - 1, barW + 2, 6);
+            const ratio = Math.max(0, en.hp / en.maxHp);
+            ctx.fillStyle = ratio > 0.5 ? '#22c55e' : (ratio > 0.25 ? '#f59e0b' : '#ef4444');
+            ctx.fillRect(barX, barY, Math.round(barW * ratio), 4);
+          }
+          return;
+        }
         const C = KENNEY.chars;
         if (C.complete && C.naturalWidth) {
           // Kenney: walker (18/19), jumper (15/16), flyer (24-26), bee (13/14), tank (21-23)
