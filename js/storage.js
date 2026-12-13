@@ -152,6 +152,26 @@
         return false;
       }
 
+      getUnlockedSkills() {
+        try {
+          const val = localStorage.getItem(CONFIG.STORAGE_KEYS.UNLOCKED_SKILLS);
+          const parsed = JSON.parse(val || this.memoryFallback[CONFIG.STORAGE_KEYS.UNLOCKED_SKILLS]);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch { return []; }
+      }
+
+      unlockSkill(skillId) {
+        const unlocked = this.getUnlockedSkills();
+        if (!unlocked.includes(skillId)) {
+          unlocked.push(skillId);
+          const serialized = JSON.stringify(unlocked);
+          this.memoryFallback[CONFIG.STORAGE_KEYS.UNLOCKED_SKILLS] = serialized;
+          try { localStorage.setItem(CONFIG.STORAGE_KEYS.UNLOCKED_SKILLS, serialized); } catch {}
+          return true;
+        }
+        return false;
+      }
+
       getPlayerName() {
         try {
           let name = localStorage.getItem(CONFIG.STORAGE_KEYS.PLAYER_NAME) || this.memoryFallback[CONFIG.STORAGE_KEYS.PLAYER_NAME];

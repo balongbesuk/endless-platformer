@@ -277,6 +277,7 @@
         this.activeEmote = null;
         this.state = 'idle'; // idle, walk, run, jump, fall, hurt
         this.skin = this.skin || 'scout';
+        this.skills = this.skills || []; // skill terbeli: double_jump, wall_climb
         this.safeCheckpoint = { x, y };
       }
 
@@ -338,7 +339,7 @@
           this.jumpBufferTimer = 0;
           audio.jump();
           particles.spawn(this.x + this.w / 2, this.y + this.h, 4, '#e2e8f0', 70, true);
-        } else if (this.jumpBufferTimer > 0 && this.wallSlideDir !== 0) {
+        } else if (this.jumpBufferTimer > 0 && this.wallSlideDir !== 0 && this.skills.includes('wall_climb')) {
           // Wall jump: pantul menjauhi dinding
           this.vy = P.JUMP_VELOCITY * 0.96;
           this.vx = -this.wallSlideDir * 260;
@@ -347,7 +348,7 @@
           this.wallSlideDir = 0;
           audio.jump();
           particles.spawn(this.x + this.w / 2, this.y + this.h / 2, 5, '#e2e8f0', 70, true);
-        } else if (this.jumpBufferTimer > 0 && !this.onGround && this.jumpsLeft > 0) {
+        } else if (this.jumpBufferTimer > 0 && !this.onGround && this.jumpsLeft > 0 && this.skills.includes('double_jump')) {
           // Double jump: salto di udara
           this.jumpsLeft--;
           this.vy = P.JUMP_VELOCITY * 0.9;
@@ -367,7 +368,7 @@
 
         // Paket B: wall slide — meluncur pelan di dinding saat menekan arah dinding
         this.wallSlideDir = 0;
-        if (!this.onGround && this.vy > 0) {
+        if (!this.onGround && this.vy > 0 && this.skills.includes('wall_climb')) {
           if (this.hitWallRight && input.right) this.wallSlideDir = 1;
           else if (this.hitWallLeft && input.left) this.wallSlideDir = -1;
           if (this.wallSlideDir !== 0) {

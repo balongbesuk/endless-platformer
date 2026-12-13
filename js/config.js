@@ -62,6 +62,7 @@
         SKIN: 'oa_selected_skin_v1',
         UNLOCKED_SKINS: 'oa_unlocked_skins_v1',
         UNLOCKED_EMOTES: 'oa_unlocked_emotes_v1',
+        UNLOCKED_SKILLS: 'oa_unlocked_skills_v1',
         LEADERBOARD: 'oa_arcade_leaderboard_v1',
         GLOBAL_LEADERBOARD: 'oa_global_leaderboard_v1',
         PLAYER_NAME: 'oa_player_name_v1'
@@ -127,6 +128,11 @@
       { id: 'crown', icon: '👑', name: 'Mahkota', price: 120, desc: 'Raja skor petualang' }
     ]);
 
+    const SKILLS_CATALOG = Object.freeze([
+      { id: 'double_jump', icon: '🌀', name: 'Double Jump', price: 300, desc: 'Tekan lompat lagi di udara untuk salto kedua. Menyelamatkan dari jurang!', color: '#38bdf8' },
+      { id: 'wall_climb', icon: '🧗', name: 'Wall Climb', price: 250, desc: 'Nempel & meluncur di dinding tebing, lompat memantul untuk memanjat.', color: '#4ade80' }
+    ]);
+
     const DEFAULT_GLOBAL_LEADERBOARD = Object.freeze([
       { id: 'g_1', name: 'ZENITH', score: 12500, timestamp: 1710000000000, region: 'GLOBAL' },
       { id: 'g_2', name: 'SHADOW', score: 9800, timestamp: 1710000000000, region: 'GLOBAL' },
@@ -147,4 +153,5 @@ window.EFFECTS = EFFECTS;
 window.ITEMS = ITEMS;
 window.SKINS_CATALOG = SKINS_CATALOG;
 window.EMOTES_CATALOG = EMOTES_CATALOG;
+window.SKILLS_CATALOG = SKILLS_CATALOG;
 window.DEFAULT_GLOBAL_LEADERBOARD = DEFAULT_GLOBAL_LEADERBOARD;

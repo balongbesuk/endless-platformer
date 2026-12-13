@@ -16,6 +16,7 @@
         this.world = new WorldManager();
         this.player = new Player(100, 300);
         this.player.skin = this.storage.getSelectedSkin();
+        this.player.skills = this.storage.getUnlockedSkills();
         this.renderer = new PixelRenderer(this.canvas);
 
         this.state = 'START'; // START, PLAYING, PAUSED, GAMEOVER
@@ -250,26 +251,42 @@
         // Tab Toko: Kostum vs Reaksi/Emote
         const tabSkins = document.getElementById('tab-shop-skins');
         const tabEmotes = document.getElementById('tab-shop-emotes');
+        const tabSkills = document.getElementById('tab-shop-skills');
         const skinsContainer = document.getElementById('skins-container');
         const emotesContainer = document.getElementById('emotes-container');
+        const skillsContainer = document.getElementById('skills-container');
         const shopSubtitle = document.getElementById('shop-subtitle');
 
         if (tabSkins && tabEmotes) {
           tabSkins.addEventListener('click', () => {
             tabSkins.classList.add('active');
             tabEmotes.classList.remove('active');
+            if (tabSkills) tabSkills.classList.remove('active');
             if (skinsContainer) skinsContainer.classList.remove('hidden');
             if (emotesContainer) emotesContainer.classList.add('hidden');
+            if (skillsContainer) skillsContainer.classList.add('hidden');
             if (shopSubtitle) shopSubtitle.textContent = 'Kumpulkan koin saat menjelajah dan pilih gaya karakter favoritmu!';
             this._renderSkinsUI();
           });
           tabEmotes.addEventListener('click', () => {
             tabEmotes.classList.add('active');
             tabSkins.classList.remove('active');
+            if (tabSkills) tabSkills.classList.remove('active');
             if (skinsContainer) skinsContainer.classList.add('hidden');
             if (emotesContainer) emotesContainer.classList.remove('hidden');
+            if (skillsContainer) skillsContainer.classList.add('hidden');
             if (shopSubtitle) shopSubtitle.textContent = 'Buka ekspresi & emote unik untuk berkomunikasi & bereaksi saat bermain!';
             this._renderEmotesUI();
+          });
+          if (tabSkills) tabSkills.addEventListener('click', () => {
+            tabSkills.classList.add('active');
+            tabSkins.classList.remove('active');
+            tabEmotes.classList.remove('active');
+            if (skinsContainer) skinsContainer.classList.add('hidden');
+            if (emotesContainer) emotesContainer.classList.add('hidden');
+            if (skillsContainer) skillsContainer.classList.remove('hidden');
+            if (shopSubtitle) shopSubtitle.textContent = 'Beli skill permanen dengan koin: Double Jump & Wall Climb!';
+            this._renderSkillsUI();
           });
         }
 
@@ -492,6 +509,47 @@
         });
       }
 
+      _renderSkillsUI() {
+        const totalCoins = this.storage.getTotalCoins();
+        const totalCoinsEl = document.getElementById('skins-total-coins');
+        if (totalCoinsEl) totalCoinsEl.textContent = totalCoins;
+        const container = document.getElementById('skills-container');
+        if (!container) return;
+        container.innerHTML = '';
+        const unlocked = this.storage.getUnlockedSkills();
+        for (const sk of SKILLS_CATALOG) {
+          const isUnlocked = unlocked.includes(sk.id);
+          const card = document.createElement('div');
+          card.className = `skin-card ${isUnlocked ? 'selected' : ''}`;
+          const canAfford = totalCoins >= sk.price;
+          const actionHtml = isUnlocked
+            ? `<button class="skin-btn btn-active" disabled style="width:100%;">TERBUKA ✓</button>`
+            : `<button class="skin-btn btn-buy btn-buy-skill" data-skill="${sk.id}" data-price="${sk.price}" ${canAfford ? '' : 'style="opacity:0.5;"'}>BUKA (${sk.price} 💰)</button>`;
+          card.innerHTML = `
+            <div style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.3);border-radius:4px;flex-shrink:0;font-size:22px;">${sk.icon}</div>
+            <div style="flex:1;min-width:0;">
+              <div class="name" style="color:${sk.color};">${sk.name}</div>
+              <div class="desc">${sk.desc}</div>
+              <div>${actionHtml}</div>
+            </div>`;
+          container.appendChild(card);
+        }
+        container.querySelectorAll('.btn-buy-skill').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const skillId = e.currentTarget.getAttribute('data-skill');
+            const price = parseInt(e.currentTarget.getAttribute('data-price'), 10);
+            if (this.storage.spendTotalCoins(price)) {
+              this.storage.unlockSkill(skillId);
+              this.player.skills = this.storage.getUnlockedSkills();
+              this.audio.coin(true);
+              this._renderSkillsUI();
+            } else {
+              this.audio.damage();
+            }
+          });
+        });
+      }
+
       _openLeaderboardModal() {
         if (this.mp && !this.mp.connected) {
           this.mp.connect();
@@ -596,6 +654,7 @@
         this.particles.clear();
         this.player.reset(120, CONFIG.WORLD.GROUND_Y - 40);
         this.player.skin = this.storage.getSelectedSkin();
+        this.player.skills = this.storage.getUnlockedSkills();
         this.camera.reset(this.player.x);
         this.input.resetState();
         this.accumulator = 0;
