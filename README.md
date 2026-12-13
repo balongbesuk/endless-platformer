@@ -119,7 +119,10 @@ Game ini menggunakan aset berkualitas tinggi berlisensi bebas (**Creative Common
 2. **[Pixel Frog](https://pixelfrog-assets.itch.io/pixel-adventure-1) (Pixel Adventure 1)**
    - *Aset:* Animasi karakter utama (Ninja Frog, Mask Dude, Pink Man, Virtual Guy), efek partikel (dust, collected, shield bubble), dan item buah.
    - *Lisensi:* [CC0 1.0 Universal (Public Domain)](https://creativecommons.org/publicdomain/zero/1.0/).
-3. **Nature Scenery Assets**
+3. **Skin Petani Caping**
+   - *Aset:* Sprite sheet petani caping dibuat Ilham dengan ChatGPT (13 Des 2026), dipotong & didaftarkan frame 32px oleh Muse.
+   - *Lisensi:* Milik proyek ini.
+4. **Nature Scenery Assets**
    - *Aset:* Pixel Art Pepohonan & Semak Tematik 4 Musim (Sakura Jepang, Oak Hijau, Maple Jingga, Pinus Salju).
    - *Lisensi:* CC0 / Public Domain.
 
